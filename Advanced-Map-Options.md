@@ -1,5 +1,6 @@
 ## Advanced configurion
 There are many more things you can do with these map configurations, this is one of the great benefits of having it coded in Java. Please note that these examples will have less documentation than the configuration explained above.
+
 **Wait what? Why don't you guys just import the class files?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
 
 ### Disable block breaking
