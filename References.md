@@ -10,29 +10,53 @@ For Bukkit material names (used for inventories, etc) please refer to the [Bukki
 ### Text and colours
 
 #### Colours
-```0 BLACK
+```
+0 BLACK
+
 1 DARK_BLUE
+
 2 DARK_GREEN
+
 3 DARK_AQUA
+
 4 DARK_RED
+
 5 DARK_PURPLE
+
 6 GOLD
+
 7 GRAY
+
 8 DARK_GRAY
+
 9 BLUE
+
 a GREEN
+
 b AQUA
+
 c RED
+
 d LIGHT_PURPLE
+
 e YELLOW
-f WHITE```    
+
+f WHITE
+```    
 
 #### Text
-```k MAGIC
+```
+k MAGIC
+
 l BOLD
+
 m STRIKETHROUGH
+
 n UNDERLINE
+
 o ITALIC
-r RESET```
+
+r RESET
+```
 
 
