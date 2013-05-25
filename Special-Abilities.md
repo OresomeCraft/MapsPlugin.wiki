@@ -83,15 +83,12 @@ The (in?)famous gun found on Wartown.
         if (battles.spectator.contains(name)) {
             event.setCancelled(true);
         } else {
-            if (contains(loc, x1, x2, y1, y2, z1, z2)) {
-
+            if (loc.getWorld().getName().equals(name)) {
                 if (tool == Material.BLAZE_ROD) {
-
                     if (a == org.bukkit.event.block.Action.RIGHT_CLICK_AIR
                             || a == org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) {
 
                         if (inv.contains(Material.FLINT)) {
-
                             p.launchProjectile(org.bukkit.entity.Arrow.class);
                             world.playSound(loc, org.bukkit.Sound.COW_WALK, 10, 10);
                             ItemStack AMMO = new ItemStack(Material.FLINT, 1);
@@ -100,17 +97,12 @@ The (in?)famous gun found on Wartown.
                             AMMO.setItemMeta(ammo);
                             inv.removeItem(AMMO);
                             p.updateInventory();
-
                         }
-
                     } else {
                         world.playSound(loc, org.bukkit.Sound.CLICK, 10, 10);
                     }
-
                 }
-
             }
-
         }
     }
 ```
