@@ -163,3 +163,23 @@ This code here prevents a number of items from being dropped on death. (The '||'
     }
 ```
 This code will make a trail of smoke follow the arrow once it is fired. In fact, this code will create smoke around ALL loaded arrow entities in the world. To prevent this (if you don't want that happening), check out the code example below to automatically remove arrow entities.
+
+### Automatically remove arrows
+Getting lots of arrows everywhere? They can be automatically removed!
+```java
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void arrowAway(org.bukkit.event.entity.ProjectileHitEvent event) {
+        org.bukkit.entity.Entity projectile = event.getEntity();
+        Location loc = p.getLocation();
+        org.bukkit.Block b = loc.getBlock();
+        Material mat = b.getType();
+
+        if (loc.getWorld().getName().equals(name)) {
+
+            if (projectile instanceof org.bukkit.entity.Arrow) {
+                org.bukkit.entity.Arrow a = (Arrow) p;
+                a.remove();
+            }
+        }
+    }
+```
