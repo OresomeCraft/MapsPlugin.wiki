@@ -1,5 +1,3 @@
-## References
-
 Useful references to help with configuring your battles map.
 
 ### Inventory slots:
