@@ -60,9 +60,9 @@ Again, these topics are more suited for people who have more of a clue what they
 ### Naming items
 This is a pretty cool feature but again is not for the basic people. This is mostly useful if you implement your own custom effects.
 ```java
-ItemMeta egg_hypno = EGG_HYPNO.getItemMeta();
-egg_hypno.setDisplayName(ChatColor.BLUE + "Flash bang grenade");
-EGG_HYPNO.setItemMeta(egg_hypno);
+    ItemMeta egg_hypno = EGG_HYPNO.getItemMeta();
+    egg_hypno.setDisplayName(ChatColor.BLUE + "Flash bang grenade");
+    EGG_HYPNO.setItemMeta(egg_hypno);
 ```
 I won't go into too much here, but basically we're defining the item meta for the item, setting the name of it, then applying this meta to the item itself. Pretty straight forward. (Make sure this code is before where the inventory is applied!)
 
@@ -71,13 +71,13 @@ Make sure you ```import org.bukkit.inventory.meta.ItemMeta;``` if you want to us
 ### Setting an items description (Naming items continued..)
 Not only can you set the item's name, but you can also give it a description (lore). The description is basically shown where an enchantment would be shown.
 ```java
-            ItemMeta egg_hypno = EGG_HYPNO.getItemMeta(); // Get the item's metadata
-            egg_hypno.setDisplayName(ChatColor.BLUE + "Flash bang grenade"); // Set the name
+    ItemMeta egg_hypno = EGG_HYPNO.getItemMeta(); // Get the item's metadata
+    egg_hypno.setDisplayName(ChatColor.BLUE + "Flash bang grenade"); // Set the name
 
-            List<String> eggLore = new ArrayList<String>(); // ArrayList to store the lore
-            eggLore.add(org.bukkit.ChatColor.BLUE + "Everyone's favourite item!"); // Lore (Description)
-            egg_hypno.setLore(eggLore); // Set the lore
-            EGG_HYPNO.setItemMeta(egg_hypno); // Set the metadata
+    List<String> eggLore = new ArrayList<String>(); // ArrayList to store the lore
+    eggLore.add(org.bukkit.ChatColor.BLUE + "Everyone's favourite item!"); // Lore (Description)
+    egg_hypno.setLore(eggLore); // Set the lore
+    EGG_HYPNO.setItemMeta(egg_hypno); // Set the metadata
 ```
 You can also have multiple lines of lore. To add a new line just do 'lore.add("Stuff here");' on the line below the first one to add another line!
 
