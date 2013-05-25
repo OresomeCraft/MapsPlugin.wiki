@@ -1,7 +1,6 @@
 This page has the snippets for all the special effects currently used on our maps! Feel free to copy them into your own maps!
 
 ### Grappling Hook
-
 The grappling hook found in Casa de Perro.
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
@@ -67,7 +66,6 @@ The grappling hook found in Casa de Perro.
 
 
 ### Gun
-
 The (in?)famous gun found on Wartown.
 ```java
     @SuppressWarnings("deprecation")
@@ -119,7 +117,6 @@ The (in?)famous gun found on Wartown.
 
 
 ### Enderpearl bow
-
 The enderbow used on Xenon. This can be used to shoot any projectile too!
 ```java
     @EventHandler
@@ -144,7 +141,6 @@ The enderbow used on Xenon. This can be used to shoot any projectile too!
 
 
 ### Ice Hook
-
 The Ice Hook found on Arctic
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
@@ -182,7 +178,6 @@ The Ice Hook found on Arctic
 
 
 ### C4
-
 The C4 found on Wartown
 
 ```java
