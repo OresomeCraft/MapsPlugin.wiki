@@ -1,6 +1,5 @@
 OresomeBattles map configuration guide
 =
-
 ## Where to start?
 
 Well, you've found your way to our maps repository, so there's a good start.
@@ -198,5 +197,5 @@ No really, that's it. The map is configured! (To a basic level anyway, usually t
 
 ### Advanced configuration
 
-[HERE]:https://github.com/OresomeCraft/OresomeBattles-Maps/blob/master/Template.java
+[HERE]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Advanced-Map-Options
 To do more advanced configuration for your battle map, check out our 'Advanced Configuration' guide [HERE][]
