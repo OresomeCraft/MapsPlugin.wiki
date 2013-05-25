@@ -68,7 +68,7 @@ I won't go into too much here, but basically we're defining the item meta for th
 
 Make sure you ```import org.bukkit.inventory.meta.ItemMeta;``` if you want to use this.
 
-### Setting an items description (Naming items continued..)
+### Setting an item's description (Naming items continued..)
 Not only can you set the item's name, but you can also give it a description (lore). The description is basically shown where an enchantment would be shown.
 ```java
     ItemMeta egg_hypno = EGG_HYPNO.getItemMeta(); // Get the item's metadata
