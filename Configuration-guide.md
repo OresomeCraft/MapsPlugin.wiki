@@ -188,5 +188,5 @@ No really, that's it. The map is configured! (To a basic level anyway, usually t
 
 ### Advanced configuration
 
-[HERE1]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Advanced-Map-Options
-To do more advanced configuration for your battle map, check out our 'Advanced Configuration' guide [HERE1][]
+[here]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Advanced-Map-Options
+To do more advanced configuration for your battle map, check out our 'Advanced Configuration' guide [here][]
