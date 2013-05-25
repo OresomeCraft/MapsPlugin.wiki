@@ -7,6 +7,7 @@ First of you will need a Github account. To signup click the green "Sign up" box
 #### Forking the repo
 
 To make your changes to the repo, you must first make a 'fork' of it. To do that, navigate to http://github.com/OresomeCraft/OresomeBattles-Maps and click the 'Fork' button on the top right.
+
 ![HowToFork](http://i.imgur.com/klutowb.png)
 
 #### Adding your map
