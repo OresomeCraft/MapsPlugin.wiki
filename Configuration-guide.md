@@ -1,5 +1,3 @@
-OresomeBattles map configuration guide
-=
 ## Where to start?
 
 Well, you've found your way to our maps repository, so there's a good start.
