@@ -63,3 +63,75 @@ This page has the snippets for all the special effects currently used on our map
     }
 ```
 
+### Gun
+```java
+    @SuppressWarnings("deprecation")
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void gun(org.bukkit.event.player.PlayerInteractEvent event) {
+        Player p = event.getPlayer();
+        Location loc = p.getLocation();
+        org.bukkit.event.block.Action a = event.getAction();
+        ItemStack i = p.getItemInHand();
+        Inventory inv = p.getInventory();
+        Material tool = i.getType();
+        final World world = loc.getWorld();
+        String name = p.getName();
+
+        if (battles.spectator.contains(name)) {
+            event.setCancelled(true);
+        } else {
+            if (contains(loc, x1, x2, y1, y2, z1, z2)) {
+
+                if (tool == Material.BLAZE_ROD) {
+
+                    if (a == org.bukkit.event.block.Action.RIGHT_CLICK_AIR
+                            || a == org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) {
+
+                        if (inv.contains(Material.FLINT)) {
+
+                            p.launchProjectile(org.bukkit.entity.Arrow.class);
+                            world.playSound(loc, org.bukkit.Sound.COW_WALK, 10, 10);
+                            ItemStack AMMO = new ItemStack(Material.FLINT, 1);
+                            org.bukkit.inventory.meta.ItemMeta ammo = AMMO.getItemMeta();
+                            ammo.setDisplayName(org.bukkit.ChatColor.BLUE + "Ammunition");
+                            AMMO.setItemMeta(ammo);
+                            inv.removeItem(AMMO);
+                            p.updateInventory();
+
+                        }
+
+                    } else {
+                        world.playSound(loc, org.bukkit.Sound.CLICK, 10, 10);
+                    }
+
+                }
+
+            }
+
+        }
+    }
+```
+
+### Enderpearl bow
+
+This can be used to shoot any projectile too!
+```java
+    @EventHandler
+    public void onFireBow(org.bukkit.event.entity.EntityShootBowEvent event) {
+        if (com.oresomecraft.OresomeBattles.BattleHandler.activeArena.equals(name)) {
+
+            if (event.getEntityType() == org.bukkit.entity.EntityType.PLAYER) {
+
+                Player player = (Player) event.getEntity();
+                if (player.getInventory().contains(Material.ARROW)) {
+                    event.setCancelled(true);
+                    player.getInventory().removeItem(new ItemStack(Material.ARROW, 1));
+                    player.launchProjectile(org.bukkit.entity.EnderPearl.class).setVelocity(event.getProjectile().getVelocity());
+                } else {
+                    event.setCancelled(true);
+                }
+            }
+        }
+
+    }
+```
