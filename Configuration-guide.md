@@ -2,7 +2,6 @@ OresomeBattles map configuration guide
 =
 
 ## Where to start?
-// This is still a work in progress! More things will be added very soon!
 
 Well, you've found your way to our maps repository, so there's a good start.
 
