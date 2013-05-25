@@ -239,3 +239,9 @@ Add some flare to your map! Make the red team have red armour and vice versa for
             p.getInventory().setHelmet(LEATHER_HELMET);
 ```
 For this to work you must ```import org.bukkit.inventory.meta.LeatherArmorMeta;````
+
+### I want stuff like the Grappling hook in my map! 
+
+You can easily add that to your map! The code for all our abilities open source and can easily be accessed via this repo. Simply navigate to that classes configuration file and copy it! Be careful though, as many of these classes use imports, so make sure you're including the required imports!
+
+Alternatively you can get a copy of most of the effects HERE // Make a page 
