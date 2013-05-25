@@ -37,8 +37,7 @@ Make sure you ```import org.bukkit.event.block.BlockPlaceEvent;``` and ```import
         int mat = b.getTypeId();
         Location loc = b.getLocation();
         if (loc.getWorld().getName().equals(name)) {
-            if (contains(loc, x1, x2, y1, y2, z1, z2) == true) {
-
+            if (contains(loc, x1, x2, y1, y2, z1, z2) {
                 if (mat == 43 || mat == 44 || mat == 35 || mat == 42
                         || mat == 49 || mat == 123 || mat == 69 || mat == 124) {
 
