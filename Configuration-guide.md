@@ -22,7 +22,7 @@ First off, copy the Template.java file, you can get that from [HERE][]
 
 The code below only needs to be slightly channged. Simple change where it says "Arctic" to the name of your map.
 ```java
-public class Arctic extends BattleMap implements MapInterface, Listener {
+public class Arctic extends BattleMap implements Listener {
 
     OresomeBattlesMaps plugin;
     public Arctic(OresomeBattlesMaps pl) {
@@ -98,19 +98,6 @@ Simply replace these variables with the actual values of the coordinates. You ma
         FFASpawns.add(new Location(w, X, Y, Z, YAW, 0);
         FFASpawns.add(new Location(w, -125, 71, -1132, -95, 0));
         FFASpawns.add(new Location(w, -101, 71, -1159, -51, 0));
-        FFASpawns.add(new Location(w, -109, 71, -1162, -132, 0));
-        FFASpawns.add(new Location(w, -97, 66, -1171, 156, 0));
-        FFASpawns.add(new Location(w, -83, 71, -1182, 41, 0));
-        FFASpawns.add(new Location(w, -78, 71, -1188, -88, 0));
-        FFASpawns.add(new Location(w, -43, 71, -1168, 124, 0));
-        FFASpawns.add(new Location(w, -48, 71, -1197, 90, 0));
-        FFASpawns.add(new Location(w, -91, 71, -1207, -89, 0));
-        FFASpawns.add(new Location(w, -121, 71, -1190, 121, 0));
-        FFASpawns.add(new Location(w, -139, 71, -1192, 89, 0));
-        FFASpawns.add(new Location(w, -114, 66, -1191, 43, 0));
-        FFASpawns.add(new Location(w, -77, 71, -1169, -90, 0));
-        FFASpawns.add(new Location(w, -58, 71, -1147, 156, 0));
-        FFASpawns.add(new Location(w, -91, 71, -1140, 141, 0));
 
         // Add spawns to list. (Don't change!)
         setFFASpawns(name, FFASpawns);
