@@ -75,7 +75,7 @@ This can help create some oresome visual effects. I highly recommend people expe
     public void arrowBoom(org.bukkit.event.entity.ProjectileHitEvent event) {
         import org.bukkit.entity.Entity arrow = event.getEntity();
         World world = Bukkit.getWorld(name);
-        if (Battles.activeArena.get(0).equals(name)) {
+        if (Utility.getArena().equals(name)) {
             if (arrow instanceof org.bukkit.entity.Arrow) {
                 world.playEffect(arrow.getLocation(), org.bukkit.Effect.STEP_SOUND, 8);
             }
