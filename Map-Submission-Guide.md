@@ -38,3 +38,13 @@ To push the changes to your fork of the repo, scroll down to where it has the co
 
 ![Commit](http://i.imgur.com/FcdYQ2r.png)
 
+#### Submitting the pull request
+
+A pull request means that you want to merge changes from your repo into the central repo. To open a pull request with your changes click on the 'Pull Request' button in the top right corner.
+
+![OpenThatPullReq](http://i.imgur.com/q60kYp5.png)
+
+Once clicked, it should bring you to a screen like so:
+
+
+
