@@ -33,3 +33,8 @@ We have a code quality that must be kept with map submissions!
 * File's must be named like so; Say your map is called 'Battle of Oresome', the file would be called 'Battleoforesome.java'. (DO NOT forget to add the .java extension!)
 
 #### Commit your changes!
+
+To push the changes to your fork of the repo, scroll down to where it has the commit box, fill it in and click "Commit new file".
+
+![Commit](http://i.imgur.com/FcdYQ2r.png)
+
