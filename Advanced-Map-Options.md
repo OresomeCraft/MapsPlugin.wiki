@@ -73,7 +73,7 @@ This can help create some oresome visual effects. I highly recommend people expe
 ```java
     @EventHandler
     public void arrowBoom(org.bukkit.event.entity.ProjectileHitEvent event) {
-        import org.bukkit.entity.Entity arrow = event.getEntity();
+        org.bukkit.entity.Entity arrow = event.getEntity();
         World world = Bukkit.getWorld(name);
         if (Utility.getArena().equals(name)) {
             if (arrow instanceof org.bukkit.entity.Arrow) {
