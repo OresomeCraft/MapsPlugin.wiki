@@ -1,11 +1,12 @@
 ## Advanced configurion
 There are many more things you can do with these map configurations, this is one of the great benefits of having it coded in Java. Please note that these examples will have less documentation than the configuration explained above.
+**Wait what? Why don't you guys just import the class files?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
 
 ### Disable block breaking
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
-    public void blockBreak(BlockBreakEvent event) {
-        Block b = event.getBlock();
+    public void blockBreak(org.bukkit.event.block.BlockBreakEvent event) {
+        org.bukkit.block.Block b = event.getBlock();
         Location loc = b.getLocation();
         if (loc.getWorld().getName().equals(name)) {
             event.setCancelled(true);
@@ -13,13 +14,12 @@ There are many more things you can do with these map configurations, this is one
     }
 ```
 This disables all block breaking in a map.
-Make sure you ```import org.bukkit.event.block.BlockBreakEvent;``` and ```import org.bukkit.Block;``` if you want to use this!
 
 ### Disable block placing
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
-    public void blockPlace(BlockPlaceEvent event) {
-        Block b = event.getBlock();
+    public void blockPlace(org.bukkit.event.block.BlockPlaceEvent event) {
+        org.bukkit.Block b = event.getBlock();
         Location loc = b.getLocation();
         if (loc.getWorld().getName().equals(name)) {
             event.setCancelled(true);
@@ -27,13 +27,12 @@ Make sure you ```import org.bukkit.event.block.BlockBreakEvent;``` and ```import
     }
 ```
 This disables all block breaking in a map.
-Make sure you ```import org.bukkit.event.block.BlockPlaceEvent;``` and ```import org.bukkit.Block;``` if you want to use this!
 
 ### Disable breaking of certain blocks
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
-    public void protection(BlockBreakEvent event) {
-        Block b = event.getBlock();
+    public void protection(org.bukkit.event.block.BlockBreakEvent event) {
+        org.bukkit.Block b = event.getBlock();
         int mat = b.getTypeId();
         Location loc = b.getLocation();
         if (loc.getWorld().getName().equals(name)) {
@@ -48,7 +47,6 @@ Make sure you ```import org.bukkit.event.block.BlockPlaceEvent;``` and ```import
     }
 ```
 This will disable the breaking block of these specific blocks.
-Make sure you ```import org.bukkit.event.block.BlockBreakEvent;``` and ```import org.bukkit.Block;``` if you want to use this!
 
 Key:
 
@@ -73,12 +71,12 @@ Make sure you ```import org.bukkit.inventory.meta.ItemMeta;``` if you want to us
 This can help create some oresome visual effects. I highly recommend people experiment with this if they're in the advanced category of people.
 ```java
     @EventHandler
-    public void arrowBoom(ProjectileHitEvent event) {
-        Entity arrow = event.getEntity();
+    public void arrowBoom(org.bukkit.event.entity.ProjectileHitEvent event) {
+        import org.bukkit.entity.Entity arrow = event.getEntity();
         World world = Bukkit.getWorld(name);
         if (Battles.activeArena.get(0).equals(name)) {
-            if (arrow instanceof Arrow) {
-                world.playEffect(arrow.getLocation(), Effect.STEP_SOUND, 8);
+            if (arrow instanceof org.bukkit.entity.Arrow) {
+                world.playEffect(arrow.getLocation(), org.bukkit.Effect.STEP_SOUND, 8);
             }
         }
     }
@@ -86,13 +84,12 @@ This can help create some oresome visual effects. I highly recommend people expe
 You can make this play any sort of particles, but you'll need to do your own research to find them. The example above makes a block breaking particle effect. The number defined at the end is the ID of the block, so in this case water. If you wanted a golden explosion, you would change that number to the ID of a gold block.
 
 You may also notice the if statement that makes sure this is an arrow, you could change this to say snowballs, it's up to you!
-Make sure you  ```import org.bukkit.Effect;```, ```import org.bukkit.event.entity.ProjectileHitEvent;```, ```import org.bukkit.entity.Entity; ``` and ```import org.bukkit.entity.Arrow; ``` if you want to use this.
 
 ### Prevent certain items from dropping on player death
 This can help prevent player's inventory getting cluttered with useless (spawn kit) items.
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
-    public void death(PlayerDeathEvent event) {
+    public void death(org.bukkit.event.entity.PlayerDeathEvent event) {
         Player p = event.getEntity();
         TagAPI.refreshPlayer(p);
         List<ItemStack> drops = event.getDrops();
