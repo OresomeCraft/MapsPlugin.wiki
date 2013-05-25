@@ -119,3 +119,34 @@ This can help prevent player's inventory getting cluttered with useless (spawn k
     }
 ```
 This code here prevents a number of items from being dropped on death. (The '||' stands for 'OR')
+
+### Making particles follow an entity (in this case an arrow)
+```java
+    public int particles;
+
+    @EventHandler
+    public void arrowParticles(org.bukkit.event.world.WorldLoadEvent event) {
+        if (event.getWorld().getName().equals(name)) {
+            particles = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new Runnable() {
+                public void run() {
+                    World world = Bukkit.getWorld(name);
+                    if (Utility.getArena().equals(name)) {
+                        for (org.bukkit.Entity arrow : world.getEntities()) {
+                            if (arrow != null) {
+                                if (arrow instanceof org.bukkit.entity.Arrow) {
+                                    world.playEffect(arrow.getLocation(), org.bukkit.Effect.SMOKE, 10);
+                                }
+                            }
+                        }
+                    }
+                }
+            }, 5L, 5L);
+        }
+    }
+
+    @EventHandler
+    public void cancelParticles(com.oresomecraft.OresomeBattles.events.BattleEndEvent event) {
+        Bukkit.getScheduler().cancelTask(particles);
+    }
+```
+This code will make a trail of smoke follow the arrow once it is fired. In fact, this code will create smoke around ALL loaded arrow entities in the world. To prevent this (if you don't want that happening), check out the code example below to automatically remove arrow entities.
