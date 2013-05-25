@@ -46,5 +46,8 @@ A pull request means that you want to merge changes from your repo into the cent
 
 Once clicked, it should bring you to a screen like so:
 
+![SubmitThatPullReq](http://i.imgur.com/Nven9Qt.png)
+
+Once filled in and a download link to the map has been supplied, click "Submit pull request".
 
 
