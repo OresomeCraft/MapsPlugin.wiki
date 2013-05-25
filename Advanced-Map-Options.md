@@ -88,3 +88,37 @@ You can make this play any sort of particles, but you'll need to do your own res
 
 You may also notice the if statement that makes sure this is an arrow, you could change this to say snowballs, it's up to you!
 Make sure you  ```import org.bukkit.Effect;```, ```import org.bukkit.event.entity.ProjectileHitEvent;```, ```import org.bukkit.entity.Entity; ``` and ```import org.bukkit.entity.Arrow; ``` if you want to use this.
+
+### Prevent certain items from dropping on player death
+This can help prevent player's inventory getting cluttered with useless (spawn kit) items.
+```java
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void death(PlayerDeathEvent event) {
+        Player p = event.getEntity();
+        TagAPI.refreshPlayer(p);
+        List<ItemStack> drops = event.getDrops();
+
+        for (ItemStack item : drops) {
+            Material mat = item.getType();
+
+            if (mat == Material.IRON_SWORD
+                    || mat == Material.BOW
+                    || mat == Material.IRON_BOOTS
+                    || mat == Material.IRON_LEGGINGS
+                    || mat == Material.IRON_CHESTPLATE
+                    || mat == Material.IRON_HELMET
+                    || mat == Material.FISHING_ROD
+                    || mat == Material.STONE_SPADE
+                    || mat == Material.IRON_PICKAXE || mat == Material.ARROW
+                    || mat == Material.BLAZE_ROD || mat == Material.SKULL_ITEM
+                    || mat == Material.LEATHER_LEGGINGS
+                    || mat == Material.LEATHER_BOOTS
+                    || mat == Material.LEATHER_CHESTPLATE
+                    || mat == Material.EMERALD || mat == Material.STONE_HOE) {
+
+                item.setType(Material.AIR);
+            }
+        }
+    }
+```
+This code here prevents a number of items from being dropped on death. (The '||' stands for 'OR')
