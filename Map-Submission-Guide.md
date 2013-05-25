@@ -21,3 +21,15 @@ To the right of the package path, there will be a small paper logo with a '+' on
 ![HowToMakeFile](http://i.imgur.com/h5EIzPi.png)
 
 After doing that, you will be taken to an editor.
+
+Copy and paste your config file into the editor. We recommend you write your config file with a text editor such as Notepad++, however you can just edit it on the online editor (not recommended).
+
+![Editor](http://i.imgur.com/MR513Aq.png)
+
+##### Important:
+
+We have a code quality that must be kept with map submissions!
+* Use spaces for indents! Strictly no TAB's!
+* File's must be named like so; Say your map is called 'Battle of Oresome', the file would be called 'Battleoforesome.java'. (DO NOT forget to add the .java extension!)
+
+#### Commit your changes!
