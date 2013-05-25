@@ -197,7 +197,7 @@ The C4 found on Wartown
         Inventory inv = p.getInventory();
         String name = p.getName();
 
-        if (!battles.spectator.contains(name)) {
+        if (!GameUtils.isSpectator(name)) {
 
             if (contains(loc, x1, x2, y1, y2, z1, z2)) {
                 if (tool == Material.LEATHER) {
