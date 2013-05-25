@@ -177,6 +177,68 @@ The Ice Hook found on Arctic
 ```
 
 
+### Nuke
+
+The Nuke (Egg) found in Spire.
+
+```java
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void superEgg(org.bukkit.event.player.PlayerEggThrowEvent event) {
+        org.bukkit.entity.Egg egg = event.getEgg();
+        World w = egg.getWorld();
+        Location location = egg.getLocation();
+
+        if (location.getWorld().getName().equals(name)) {
+            event.setHatching(true);
+            w.createExplosion(location, 25);
+
+            int strikes = 0;
+            while (strikes < 20) {
+                strikes++;
+                w.strikeLightning(location);
+            }
+        }
+    }
+```
+
+
+### Turrets
+The Turrets found in Spire. (Stand on top of them, your arrows become explosive)
+
+```java
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void explodingArrow(org.bukkit.event.entity.ProjectileHitEvent event) {
+        org.bukkit.entity.Entity projectile = event.getEntity();
+        World w = projectile.getWorld();
+        Location hit = projectile.getLocation();
+
+        if (hit.getWorld().getName().equals(name)) {
+
+            if (projectile instanceof org.bukkit.entity.Arrow) {
+                org.bukkit.entity.Arrow arrow = (org.bukkit.entity.Arrow) projectile;
+                org.bukkit.entity.Entity shooter = arrow.getShooter();
+                Location l = shooter.getLocation();
+                Block bl = l.getBlock();
+                Block b = bl.getRelative(org.bukkit.block.BlockFace.DOWN, 2);
+                Material mat = b.getType();
+
+                if (shooter instanceof Player) {
+                    Player p = (Player) shooter;
+                    ItemStack is = p.getItemInHand();
+                    Material i = is.getType();
+
+                    if (i == Material.BOW && mat == Material.SPONGE) {
+                        w.createExplosion(hit, 2);
+                        Bukkit.getWorld(name).playEffect(arrow.getLocation(), org.bukkit.Effect.STEP_SOUND, 10);
+
+                    }
+                }
+            }
+        }
+    }
+```
+
+
 ### C4
 The C4 found on Wartown
 
@@ -335,67 +397,4 @@ The C4 found on Wartown
     }
 
 ```
-
-
-### Nuke
-
-The Nuke (Egg) found in Spire.
-
-```java
-    @EventHandler(priority = EventPriority.NORMAL)
-    public void superEgg(org.bukkit.event.player.PlayerEggThrowEvent event) {
-        org.bukkit.entity.Egg egg = event.getEgg();
-        World w = egg.getWorld();
-        Location location = egg.getLocation();
-
-        if (location.getWorld().getName().equals(name)) {
-            event.setHatching(true);
-            w.createExplosion(location, 25);
-
-            int strikes = 0;
-            while (strikes < 20) {
-                strikes++;
-                w.strikeLightning(location);
-            }
-        }
-    }
-```
-
-
-### Turrets
-The Turrets found in Spire. (Stand on top of them, your arrows become explosive)
-
-```java
-    @EventHandler(priority = EventPriority.NORMAL)
-    public void explodingArrow(org.bukkit.event.entity.ProjectileHitEvent event) {
-        org.bukkit.entity.Entity projectile = event.getEntity();
-        World w = projectile.getWorld();
-        Location hit = projectile.getLocation();
-
-        if (hit.getWorld().getName().equals(name)) {
-
-            if (projectile instanceof org.bukkit.entity.Arrow) {
-                org.bukkit.entity.Arrow arrow = (org.bukkit.entity.Arrow) projectile;
-                org.bukkit.entity.Entity shooter = arrow.getShooter();
-                Location l = shooter.getLocation();
-                Block bl = l.getBlock();
-                Block b = bl.getRelative(org.bukkit.block.BlockFace.DOWN, 2);
-                Material mat = b.getType();
-
-                if (shooter instanceof Player) {
-                    Player p = (Player) shooter;
-                    ItemStack is = p.getItemInHand();
-                    Material i = is.getType();
-
-                    if (i == Material.BOW && mat == Material.SPONGE) {
-                        w.createExplosion(hit, 2);
-                        Bukkit.getWorld(name).playEffect(arrow.getLocation(), org.bukkit.Effect.STEP_SOUND, 10);
-
-                    }
-                }
-            }
-        }
-    }
-```
-
 
