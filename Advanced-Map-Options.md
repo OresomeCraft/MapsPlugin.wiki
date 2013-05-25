@@ -68,6 +68,19 @@ I won't go into too much here, but basically we're defining the item meta for th
 
 Make sure you ```import org.bukkit.inventory.meta.ItemMeta;``` if you want to use this.
 
+### Setting an items description (Naming items continued..)
+Not only can you set the item's name, but you can also give it a description (lore). The description is basically shown where an enchantment would be shown.
+```java
+            ItemMeta egg_hypno = EGG_HYPNO.getItemMeta(); // Get the item's metadata
+            egg_hypno.setDisplayName(ChatColor.BLUE + "Flash bang grenade"); // Set the name
+
+            List<String> eggLore = new ArrayList<String>(); // ArrayList to store the lore
+            eggLore.add(org.bukkit.ChatColor.BLUE + "Everyone's favourite item!"); // Lore (Description)
+            egg_hypno.setLore(eggLore); // Set the lore
+            EGG_HYPNO.setItemMeta(egg_hypno); // Set the metadata
+```
+You can also have multiple lines of lore. To add a new line just do 'lore.add("Stuff here");' on the line below the first one to add another line!
+
 ### Creating particles where a projectile hits
 This can help create some oresome visual effects. I highly recommend people experiment with this if they're in the advanced category of people.
 ```java
