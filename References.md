@@ -62,3 +62,46 @@ ARROW_FIRE - Sets entities on fire when hit by arrows shot from a bow.
 
 ARROW_INFINITE - Provides infinite arrows when shooting a bow.
 ```
+
+### Potions
+
+```java
+SPEED - Increases movement speed.
+
+SLOW - Decreases movement speed.
+
+FAST_DIGGING - Increases dig speed.
+
+SLOW_DIGGING - Decreases dig speed.
+
+INCREASE_DAMAGE - Increases damage dealt.
+
+HEAL - Heals an entity.
+
+HARM - Hurts an entity.
+
+JUMP - Increases jump height.
+
+CONFUSION - Warps vision on the client.
+
+REGENERATION - Regenerates health.
+
+DAMAGE_RESISTANCE - Decreases damage dealt to an entity.
+
+FIRE_RESISTANCE - Stops fire damage.
+
+WATER_BREATHING - Allows breathing underwater.
+
+INVISIBILITY - Grants invisibility.
+
+BLINDNESS - Blinds an entity.
+
+NIGHT_VISION - Allows an entity to see in the dark.
+
+HUNGER - Increases hunger.
+
+WEAKNESS - Decreases damage dealt by an entity.
+
+POISON - Deals damage to an entity over time.
+
+```
