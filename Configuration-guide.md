@@ -105,6 +105,10 @@ Simply replace these variables with the actual values of the coordinates. You ma
 ```
 The same goes for adding FFA spawns, however these spawns are used for all players. This is practically the same as configuring the TDM spawn points, just replace the variables as follows.
 
+FFASpawns is also where the Infection spawns are defined. FFA and Infection share the same spawn points.
+
+**Note:** ALL maps must have the FFA method with at least one spawn defined. This is what OresomeBattles uses to teleport spectators!
+
 ###Inventories
 Out of all things here inventories are probably the most complex, but they're actually super simple!
 
