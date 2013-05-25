@@ -1,4 +1,5 @@
-So you've build your map, done (or about to do) the config for it, but don't know how to actually submit it. It's easy!
+[Map Configuration Guide]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Configuration-guide
+So you've build your map, done (or about to do) the config for it, but don't know how to actually submit it. It's easy! Make sure you read the [Map Configuration Guide] before reading this!
 
 ### Getting started
 
@@ -50,4 +51,9 @@ Once clicked, it should bring you to a screen like so:
 
 Once filled in and a download link to the map has been supplied, click "Submit pull request".
 
+#### Now, you wait
+
+Once submitted a pull request and issue will be opened on our main repo. We will look over the config file and comment on anything that needs to be changed or can be improved. Make sure you actively check your Github notifications to keep up to date on the discussion. (The little dot next to the Github logo)
+
+If you would like to talk to a developer (mainly Zachoz), jump on IRC and ask there and we'll be more than happy to help!
 
