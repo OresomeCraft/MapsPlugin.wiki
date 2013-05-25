@@ -4,7 +4,7 @@ There are many more things you can do with these map configurations, this is one
 
 ### Disable block breaking
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void blockBreak(org.bukkit.event.block.BlockBreakEvent event) {
         org.bukkit.block.Block b = event.getBlock();
         Location loc = b.getLocation();
@@ -17,7 +17,7 @@ This disables all block breaking in a map.
 
 ### Disable block placing
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void blockPlace(org.bukkit.event.block.BlockPlaceEvent event) {
         org.bukkit.Block b = event.getBlock();
         Location loc = b.getLocation();
@@ -30,7 +30,7 @@ This disables all block breaking in a map.
 
 ### Disable breaking of certain blocks
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void protection(org.bukkit.event.block.BlockBreakEvent event) {
         org.bukkit.Block b = event.getBlock();
         int mat = b.getTypeId();
@@ -101,7 +101,7 @@ You may also notice the if statement that makes sure this is an arrow, you could
 ### Prevent certain items from dropping on player death
 This can help prevent player's inventory getting cluttered with useless (spawn kit) items.
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void death(org.bukkit.event.entity.PlayerDeathEvent event) {
         Player p = event.getEntity();
         TagAPI.refreshPlayer(p);
@@ -166,7 +166,7 @@ This code will make a trail of smoke follow the arrow once it is fired. In fact,
 ### Automatically remove arrows
 Getting lots of arrows everywhere? They can be automatically removed!
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void arrowAway(org.bukkit.event.entity.ProjectileHitEvent event) {
         org.bukkit.entity.Entity projectile = event.getEntity();
         Location loc = p.getLocation();
