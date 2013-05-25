@@ -15,6 +15,20 @@ There are many more things you can do with these map configurations, this is one
 This disables all block breaking in a map.
 Make sure you ```import org.bukkit.event.block.BlockBreakEvent;``` and ```import org.bukkit.Block;``` if you want to use this!
 
+### Disable block placing
+```java
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void protection(BlockPlaceEvent event) {
+        Block b = event.getBlock();
+        Location loc = b.getLocation();
+        if (loc.getWorld().getName().equals(name)) {
+            event.setCancelled(true);
+        }
+    }
+```
+This disables all block breaking in a map.
+Make sure you ```import org.bukkit.event.block.BlockPlaceEvent;``` and ```import org.bukkit.Block;``` if you want to use this!
+
 ### Disable breaking of certain blocks
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
