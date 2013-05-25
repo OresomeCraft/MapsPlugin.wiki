@@ -196,5 +196,7 @@ These don't need to be changed, just leave them as is. However, they are both im
 ### End of basic map configuration.
 No really, that's it. The map is configured! (To a basic level anyway, usually this is sufficient, though.)
 
+### Advanced configuration
+
 [HERE]:https://github.com/OresomeCraft/OresomeBattles-Maps/blob/master/Template.java
 To do more advanced configuration for your battle map, check out our 'Advanced Configuration' guide [HERE][]
