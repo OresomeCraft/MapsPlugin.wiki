@@ -4,7 +4,7 @@ There are many more things you can do with these map configurations, this is one
 ### Disable block breaking
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
-    public void protection(BlockBreakEvent event) {
+    public void blockBreak(BlockBreakEvent event) {
         Block b = event.getBlock();
         Location loc = b.getLocation();
         if (loc.getWorld().getName().equals(name)) {
@@ -18,7 +18,7 @@ Make sure you ```import org.bukkit.event.block.BlockBreakEvent;``` and ```import
 ### Disable block placing
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
-    public void protection(BlockPlaceEvent event) {
+    public void blockPlace(BlockPlaceEvent event) {
         Block b = event.getBlock();
         Location loc = b.getLocation();
         if (loc.getWorld().getName().equals(name)) {
