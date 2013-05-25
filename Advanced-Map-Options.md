@@ -131,7 +131,7 @@ This code here prevents a number of items from being dropped on death. (The '||'
                 public void run() {
                     World world = Bukkit.getWorld(name);
                     if (Utility.getArena().equals(name)) {
-                        for (org.bukkit.Entity arrow : world.getEntities()) {
+                        for (org.bukkit.entity.Entity arrow : world.getEntities()) {
                             if (arrow != null) {
                                 if (arrow instanceof org.bukkit.entity.Arrow) {
                                     world.playEffect(arrow.getLocation(), org.bukkit.Effect.SMOKE, 10);
