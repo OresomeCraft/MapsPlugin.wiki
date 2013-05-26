@@ -192,7 +192,6 @@ Add some flare to your map! Make the red team have red armour and vice versa for
             ItemStack LEATHER_BOOTS = new ItemStack(Material.LEATHER_BOOTS, 1);
 
             if (TDM.isBlue(p.getName())) {
-                
                 LeatherArmorMeta helmetMeta = (LeatherArmorMeta) LEATHER_HELMET.getItemMeta();
                 helmetMeta.setColor(Color.BLUE);
                 LEATHER_HELMET.setItemMeta(helmetMeta);
@@ -208,12 +207,9 @@ Add some flare to your map! Make the red team have red armour and vice versa for
                 LeatherArmorMeta chestplateMeta = (LeatherArmorMeta) LEATHER_CHESTPLATE.getItemMeta();
                 chestplateMeta.setColor(Color.BLUE);
                 LEATHER_CHESTPLATE.setItemMeta(chestplateMeta);
-
-
             }
 
             if (TDM.isRed(p.getName())) {
-                
                 LeatherArmorMeta helmetMeta = (LeatherArmorMeta) LEATHER_HELMET.getItemMeta();
                 helmetMeta.setColor(Color.RED);
                 LEATHER_HELMET.setItemMeta(helmetMeta);
@@ -229,7 +225,6 @@ Add some flare to your map! Make the red team have red armour and vice versa for
                 LeatherArmorMeta chestplateMeta = (LeatherArmorMeta) LEATHER_CHESTPLATE.getItemMeta();
                 chestplateMeta.setColor(Color.RED);
                 LEATHER_CHESTPLATE.setItemMeta(chestplateMeta);
-
             }
 
             // Make sure you actually set their armour!
