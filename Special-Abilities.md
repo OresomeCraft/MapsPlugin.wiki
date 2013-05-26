@@ -114,9 +114,7 @@ The enderbow used on Xenon. This can be used to shoot any projectile too!
     @EventHandler
     public void onFireBow(org.bukkit.event.entity.EntityShootBowEvent event) {
         if (com.oresomecraft.OresomeBattles.BattleHandler.activeArena.equals(name)) {
-
             if (event.getEntityType() == org.bukkit.entity.EntityType.PLAYER) {
-
                 Player player = (Player) event.getEntity();
                 if (player.getInventory().contains(Material.ARROW)) {
                     event.setCancelled(true);
@@ -127,7 +125,6 @@ The enderbow used on Xenon. This can be used to shoot any projectile too!
                 }
             }
         }
-
     }
 ```
 
@@ -183,7 +180,6 @@ The Nuke (Egg) found in Spire.
         if (location.getWorld().getName().equals(name)) {
             event.setHatching(true);
             w.createExplosion(location, 25);
-
             int strikes = 0;
             while (strikes < 20) {
                 strikes++;
