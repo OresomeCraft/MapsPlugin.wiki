@@ -3,6 +3,23 @@ This page has the snippets for all the special effects currently used on our map
 ### Grappling Hook
 The grappling hook found in Casa de Perro.
 ```java
+
+    @EventHandler(priority = EventPriority.NORMAL)
+    public void fishing(org.bukkit.event.player.PlayerFishEvent event) {
+        org.bukkit.event.player.PlayerFishEvent.State state = event.getState();
+        Player p = event.getPlayer();
+        ItemStack is = p.getItemInHand();
+        Material mat = is.getType();
+        Location loc = p.getLocation();
+        if (loc.getWorld().getName().equals(name)) {
+            if (mat == Material.FISHING_ROD) {
+                if (state == State.IN_GROUND) {
+                    p.launchProjectile(Snowball.class);
+                }
+            }
+        }
+    }
+
     @EventHandler(priority = EventPriority.NORMAL)
     public void grapple(org.bukkit.event.entity.ProjectileHitEvent event) {
         org.bukkit.entity.Entity proj = event.getEntity();
