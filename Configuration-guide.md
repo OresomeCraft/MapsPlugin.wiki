@@ -69,6 +69,11 @@ Each team has their own defined spawn points. If more than one is defined, the p
         // Adds spawns. (Don't modify)
         setRedSpawns(name, redSpawns);
         setBlueSpawns(name, blueSpawns);
+
+        // CTF stuff - Optional, put this here if you want CTF on your map!
+        Location redFlag = new Location(w, 0, 1, -10, 0, 0); // Location of the red team's flag
+        Location blueFlag = new Location(w, 0, 1, 10, 0, 0); // Location of the blue team's flag
+        setCTFFlags(name, redFlag, blueFlag); // Add the flags!
     }
 ```
 X - X coordinate
