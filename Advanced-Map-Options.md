@@ -239,4 +239,5 @@ For this to work you must ```import org.bukkit.inventory.meta.LeatherArmorMeta;`
 
 You can easily add that to your map! The code for all our abilities open source and can easily be accessed via this repo. Simply navigate to that classes configuration file and copy it! Be careful though, as many of these classes use imports, so make sure you're including the required imports!
 
-Alternatively you can get a copy of most of the effects HERE // Make a page 
+[here]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Special-Abilities
+Alternatively you can get a copy of most of the effects [here]
