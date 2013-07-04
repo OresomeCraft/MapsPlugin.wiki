@@ -20,7 +20,7 @@ First off, copy the Template.java file, you can get that from [HERE][]
 
 The code below only needs to be slightly channged. Simple change where it says "Arctic" to the name of your map.
 ```java
-public class Arctic extends BattleMap implements Listener {
+public class Arctic extends BattleMap implements, IBattleMap Listener {
 
     OresomeBattlesMaps plugin;
     public Arctic(OresomeBattlesMaps pl) {
