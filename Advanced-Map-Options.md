@@ -104,9 +104,8 @@ This can help prevent player's inventory getting cluttered with useless (spawn k
     @EventHandler
     public void death(org.bukkit.event.entity.PlayerDeathEvent event) {
         Player p = event.getEntity();
-        java.util.List<ItemStack> drops = event.getDrops();
 
-        for (ItemStack item : drops) {
+        for (ItemStack item : event.getDrops()) {
             Material mat = item.getType();
 
             if (mat == Material.IRON_SWORD
