@@ -1,4 +1,4 @@
-![OresomeCraft logo](http://i.imgur.com/ilewwxs.png) 
+![OresomeCraft logo](http://oresomecraft.com/logo.gif) 
 ##### Resources and tutorials designed to help you configure your OresomeCraft Battles Maps!
 
 [Configuration Guide]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Configuration-guide
