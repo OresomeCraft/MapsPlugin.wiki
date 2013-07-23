@@ -22,7 +22,6 @@ The code below only needs to be slightly channged. Simple change where it says "
 ```java
 public class Arctic extends BattleMap implements, IBattleMap Listener {
 
-    OresomeBattlesMaps plugin;
     public Arctic() {
         super.initiate(this);
         setDetails(name, fullName, creators, modes);
