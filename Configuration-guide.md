@@ -48,17 +48,11 @@ Each team has their own defined spawn points. If more than one is defined, the p
     public void readyTDMSpawns() { // Method to prepare TDM spawns.
         World w = Bukkit.getServer().getWorld(name); // Get world name. (Don't need to change)
 
-        Location redSpawn = new Location(w, X, Y, Z, YAW, 0); // Define primary red spawn point
-
-        Location blueSpawn = new Location(w, X, Y, Z, YAW, 0); // Define primary blue spawn point
-
         // Add red spawn points.
-        redSpawns.add(redSpawn); // Make sure we add the primary spawn to the spawns list!
         redSpawns.add(new Location(w, X, Y, Z, YAW, 0);
         redSpawns.add(new Location(w, -141, 66, -1142, -152, 0));
 
         // Add blue spawn points.
-        blueSpawns.add(blueSpawn); // Make sure we add the primary spawn to the spawns list!
         blueSpawns.add(new Location(w, X, Y, Z, YAW, 0);
         blueSpawns.add(new Location(w, -127, 70, -1158, -162, 0));
 
@@ -67,8 +61,8 @@ Each team has their own defined spawn points. If more than one is defined, the p
         setBlueSpawns(name, blueSpawns);
 
         // CTF stuff - Optional, put this here if you want CTF on your map!
-        Location redFlag = new Location(w, 0, 1, -10, 0, 0); // Location of the red team's flag
-        Location blueFlag = new Location(w, 0, 1, 10, 0, 0); // Location of the blue team's flag
+        Location redFlag = new Location(w, 0, 1, -10); // Location of the red team's flag (X, Y, Z)
+        Location blueFlag = new Location(w, 0, 1, 10); // Location of the blue team's flag (X, Y, Z)
         setCTFFlags(name, redFlag, blueFlag); // Add the flags!
     }
 ```
@@ -176,9 +170,6 @@ Material.IRON_SWORD: Getting the actual item.
     public int z2 = -1125; // Z location
 ```
 This is very important, it allows for the plugin to make specific checks and make sure things are only happening inside this specific map. Simple get the block locations from the top left and the bottom right corner.
-
-### What about these other "methods" like clearSpawns() and contains() ?
-These don't need to be changed, just leave them as is. However, they are both important and must remain there!
 
 ### End of basic map configuration.
 No really, that's it. The map is configured! (To a basic level anyway, usually this is sufficient, though.)
