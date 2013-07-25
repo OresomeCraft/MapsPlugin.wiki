@@ -18,7 +18,7 @@ Follow the step by step guide below to sucessfully configure your own OresomeBat
 First off, copy the Template.java file, you can get that from [HERE][]
 ### Basic map details
 
-The code below only needs to be slightly channged. Simple change where it says "Arctic" to the name of your map.
+The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map.
 ```java
 public class Arctic extends BattleMap implements, IBattleMap Listener {
 
@@ -115,11 +115,9 @@ Out of all things here inventories are probably the most complex, but they're ac
 
     @EventHandler(priority = EventPriority.NORMAL)
     public void applyInventory(InventoryEvent event) {
-        // Don't change this stuff!
-        String par = event.getMessage();
-        Player p = event.getPlayer();
-        Inventory i = p.getInventory();
-        if (par.equalsIgnoreCase(name)) {
+        if (event.getMessage().equalsIgnoreCase(name)) {
+            final BattlePlayer p = event.getPlayer();
+            Inventory i = p.getInventory();
             clearInv(p);
 
             // Define items. (This is fairly straight forward right?)
