@@ -64,6 +64,9 @@ Each team has their own defined spawn points. If more than one is defined, the p
         Location redFlag = new Location(w, 0, 1, -10); // Location of the red team's flag (X, Y, Z)
         Location blueFlag = new Location(w, 0, 1, 10); // Location of the blue team's flag (X, Y, Z)
         setCTFFlags(name, redFlag, blueFlag); // Add the flags!
+
+        // King of the Hill stuff - Optional
+        setKoTHMonument(new Location(w, -3, 89, 78)); // Set location of the monument for KoTH
     }
 ```
 X - X coordinate
