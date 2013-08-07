@@ -8,7 +8,7 @@ This repo stores our OresomeBattles-Maps plugin. Currently there are two pieces 
 ### Okay, that's cool. How can I configure my own map?
 All OresomeBattles map configurations are done in Java. This allows much more flexibility and customisation for each map.
 Most people will see the word "Java" and think "OMG! CODE! COODE!", but trust me, it's really simple.
-Below will be a step by step guide of how to configure it, and then even submit it to us.
+Below will be a step by step guide of how to configure it, and then even submit it to us. If you need help with anything, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/OresomeBattles-Maps for a list of team members.
 
 ## Down to business, Configuring the map
 
