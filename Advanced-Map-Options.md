@@ -2,30 +2,22 @@ There are many more things you can do with these map configurations, this is one
 
 **Wait what? Why don't you guys just import the class files?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
 
-### Disable block breaking
+### Disable block breaking and placing
+You can add code to your config's constructor like so:
 ```java
-    @EventHandler
-    public void blockBreak(org.bukkit.event.block.BlockBreakEvent event) {
-        org.bukkit.block.Block b = event.getBlock();
-        Location loc = b.getLocation();
-        if (loc.getWorld().getName().equals(name)) {
-            event.setCancelled(true);
-        }
-    }
+setAllowBuild(false);
 ```
-This disables all block breaking in a map.
 
-### Disable block placing
+Your constructor should look something like this:
+
 ```java
-    @EventHandler
-    public void blockPlace(org.bukkit.event.block.BlockPlaceEvent event) {
-        org.bukkit.Block b = event.getBlock();
-        Location loc = b.getLocation();
-        if (loc.getWorld().getName().equals(name)) {
-            event.setCancelled(true);
-        }
+    public SomeMap() {
+        super.initiate(this);
+        setDetails(name, fullName, creators, modes);
+        setAllowBuild(false); // <-- Disables block breaking and placing!
     }
 ```
+
 This disables all block breaking in a map.
 
 ### Disable breaking of certain blocks
