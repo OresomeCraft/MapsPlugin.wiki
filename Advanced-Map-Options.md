@@ -2,13 +2,10 @@ There are many more things you can do with these map configurations, this is one
 
 **Wait what? Why don't you guys just import the class files?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
 
-### Disable block breaking and placing
-You can add code to your config's constructor like so:
-```java
-setAllowBuild(false);
-```
+## Attributes
+You're able to define map configuration attributes in your map class file's constructer.
 
-Your constructor should look something like this:
+Your constructor looks something like this:
 
 ```java
     public SomeMap() {
@@ -18,7 +15,11 @@ Your constructor should look something like this:
     }
 ```
 
-This disables all block breaking in a map.
+### Disable block breaking and placing
+Add the following code to the constructor:
+```java
+    setAllowBuild(false);
+```
 
 ### Disable breaking of certain blocks
 ```java
