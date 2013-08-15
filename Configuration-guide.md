@@ -109,40 +109,33 @@ FFASpawns is also where the Infection spawns are defined. FFA and Infection shar
 Out of all things here inventories are probably the most complex, but they're actually super simple!
 
 ```java
+    public void applyInventory(final BattlePlayer p) {
+        Inventory i = p.getInventory();
 
-    @EventHandler(priority = EventPriority.NORMAL)
-    public void applyInventory(InventoryEvent event) {
-        if (event.getMessage().equalsIgnoreCase(name)) {
-            final BattlePlayer p = event.getPlayer();
-            Inventory i = p.getInventory();
-            clearInv(p);
+        // Define items. (This is fairly straight forward right?)
+        ItemStack HEALTH_POTION = new ItemStack(Material.POTION, 1, (short) 16373);
+        ItemStack STEAK = new ItemStack(Material.COOKED_BEEF, 1);
+        ItemStack BOW = new ItemStack(Material.BOW, 1);
+        ItemStack ARROWS = new ItemStack(Material.ARROW, 64);
+        ItemStack IRON_HELMET = new ItemStack(Material.IRON_HELMET, 1);
+        ItemStack IRON_CHESTPLATE = new ItemStack(Material.IRON_CHESTPLATE, 1);
+        ItemStack IRON_PANTS = new ItemStack(Material.IRON_LEGGINGS, 1);
+        ItemStack IRON_BOOTS = new ItemStack(Material.IRON_BOOTS, 1);
+        ItemStack IRON_SWORD = new ItemStack(Material.IRON_SWORD, 1);
 
-            // Define items. (This is fairly straight forward right?)
-            ItemStack HEALTH_POTION = new ItemStack(Material.POTION, 1, (short) 16373);
-            ItemStack STEAK = new ItemStack(Material.COOKED_BEEF, 1);
-            ItemStack BOW = new ItemStack(Material.BOW, 1);
-            ItemStack ARROWS = new ItemStack(Material.ARROW, 64);
-            ItemStack IRON_HELMET = new ItemStack(Material.IRON_HELMET, 1);
-            ItemStack IRON_CHESTPLATE = new ItemStack(Material.IRON_CHESTPLATE, 1);
-            ItemStack IRON_PANTS = new ItemStack(Material.IRON_LEGGINGS, 1);
-            ItemStack IRON_BOOTS = new ItemStack(Material.IRON_BOOTS, 1);
-            ItemStack IRON_SWORD = new ItemStack(Material.IRON_SWORD, 1);
+        p.getInventory().setBoots(IRON_BOOTS); // Set boots
+        p.getInventory().setLeggings(IRON_PANTS); // Set pants
+        p.getInventory().setChestplate(IRON_CHESTPLATE); // Set chest plate
+        p.getInventory().setHelmet(IRON_HELMET); // Set helmet
 
-            p.getInventory().setBoots(IRON_BOOTS); // Set boots
-            p.getInventory().setLeggings(IRON_PANTS); // Set pants
-            p.getInventory().setChestplate(IRON_CHESTPLATE); // Set chest plate
-            p.getInventory().setHelmet(IRON_HELMET); // Set helmet
-
-            // Add items into inventory bar.
-            // The numer being the slot number. (Remember: Slot 1 is actually 0, Slot 2 is 1, etc)
-            // Second arg is the item being added.
-            i.setItem(0, IRON_SWORD);
-            i.setItem(1, BOW);
-            i.setItem(2, STEAK);
-            i.setItem(3, HEALTH_POTION);
-            i.setItem(4, ARROWS);
-
-        }
+        // Add items into inventory bar.
+        // The numer being the slot number. (Remember: Slot 1 is actually 0, Slot 2 is 1, etc)
+        // Second arg is the item being added.
+        i.setItem(0, IRON_SWORD);
+        i.setItem(1, BOW);
+        i.setItem(2, STEAK);
+        i.setItem(3, HEALTH_POTION);
+        i.setItem(4, ARROWS);
     }
 ```
 Now the thing that's confusing with Inventories is actually defining the item, especially since not all items are named as you think they would be. Here's a breakdown of the code to actually define the item:
