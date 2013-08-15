@@ -21,6 +21,19 @@ Add the following code to the constructor:
     setAllowBuild(false);
 ```
 
+### Set TDM play time
+Add the following code to the constructor:
+```java
+    setTDMTime(10); // Sets play time to 10 minutes
+```
+
+### Disable certain item drops
+Add the following code to the constructor:
+```java
+    disallowDrops(new Material[]{Material.STONE_SWORD, Material.STONE_AXE});
+```
+STONE_SWORD and STONE_AXE can obviously be replaced with the materials you want and you can add as many more as you like, separated by comma's. Materials can be found here: http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html 
+
 ### Disable breaking of certain blocks
 ```java
     @EventHandler
