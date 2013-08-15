@@ -1,6 +1,6 @@
 There are many more things you can do with these map configurations, this is one of the great benefits of having it coded in Java. Please note that these examples will have less documentation than the configuration explained above.
 
-**Wait what? Why don't you guys just import the class files?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
+**Wait what? Why don't you guys just import the classes?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
 
 ## Attributes
 You're able to define map configuration attributes in your map class file's constructer.
@@ -34,6 +34,17 @@ Add the following code to the constructor:
 ```
 STONE_SWORD and STONE_AXE can obviously be replaced with the materials you want and you can add as many more as you like, separated by comma's. Materials can be found here: http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html 
 
+## Inventory Utilities
+
+### Colour leather armour according to team
+Armour can be coloured according to a player's team by adding the following code before their armour is set:
+```java
+InvUtils.colourArmourAccordingToTeam(p, new ItemStack[]{LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_PANTS, LEATHER_BOOTS});
+```
+
+LEATHER_HELMET, etc being the armour variables you defined. Make sure this is run before p.setBoots(), etc is called!
+
+## Abilities / Effects
 ### Disable breaking of certain blocks
 ```java
     @EventHandler
@@ -62,16 +73,6 @@ mat - Get the block being hit
 
 Again, these topics are more suited for people who have more of a clue what they're doing. If you would like to have this but don't know how to do it yourself, just leave a comment (using // <Text here> ) in the class file explaining what blocks you don't want them to be able to break.
 
-### Naming items
-This is a pretty cool feature but again is not for the basic people. This is mostly useful if you implement your own custom effects.
-```java
-    ItemMeta egg_hypno = EGG_HYPNO.getItemMeta();
-    egg_hypno.setDisplayName(ChatColor.BLUE + "Flash bang grenade");
-    EGG_HYPNO.setItemMeta(egg_hypno);
-```
-I won't go into too much here, but basically we're defining the item meta for the item, setting the name of it, then applying this meta to the item itself. Pretty straight forward. (Make sure this code is before where the inventory is applied!)
-
-Make sure you ```import org.bukkit.inventory.meta.ItemMeta;``` if you want to use this.
 
 ### Setting an item's description (Naming items continued..)
 Not only can you set the item's name, but you can also give it a description (lore). The description is basically shown where an enchantment would be shown.
@@ -186,58 +187,6 @@ Getting lots of arrows everywhere? They can be automatically removed!
         }
     }
 ```
-
-### Set leather armour colour based on their team
-Add some flare to your map! Make the red team have red armour and vice versa for the blue team! Simply add the follow code to your applyInventory() method
-```java
-            ItemStack LEATHER_HELMET = new ItemStack(Material.LEATHER_HELMET, 1);
-            ItemStack LEATHER_CHESTPLATE = new ItemStack(Material.LEATHER_CHESTPLATE, 1);
-            ItemStack LEATHER_PANTS = new ItemStack(Material.LEATHER_LEGGINGS, 1);
-            ItemStack LEATHER_BOOTS = new ItemStack(Material.LEATHER_BOOTS, 1);
-
-            if (TDM.isBlue(p.getName())) {
-                LeatherArmorMeta helmetMeta = (LeatherArmorMeta) LEATHER_HELMET.getItemMeta();
-                helmetMeta.setColor(Color.BLUE);
-                LEATHER_HELMET.setItemMeta(helmetMeta);
-
-                LeatherArmorMeta bootsMeta = (LeatherArmorMeta) LEATHER_BOOTS.getItemMeta();
-                bootsMeta.setColor(Color.BLUE);
-                LEATHER_BOOTS.setItemMeta(bootsMeta);
-
-                LeatherArmorMeta pantsMeta = (LeatherArmorMeta) LEATHER_PANTS.getItemMeta();
-                pantsMeta.setColor(Color.BLUE);
-                LEATHER_PANTS.setItemMeta(pantsMeta);
-
-                LeatherArmorMeta chestplateMeta = (LeatherArmorMeta) LEATHER_CHESTPLATE.getItemMeta();
-                chestplateMeta.setColor(Color.BLUE);
-                LEATHER_CHESTPLATE.setItemMeta(chestplateMeta);
-            }
-
-            if (TDM.isRed(p.getName())) {
-                LeatherArmorMeta helmetMeta = (LeatherArmorMeta) LEATHER_HELMET.getItemMeta();
-                helmetMeta.setColor(Color.RED);
-                LEATHER_HELMET.setItemMeta(helmetMeta);
-
-                LeatherArmorMeta bootsMeta = (LeatherArmorMeta) LEATHER_BOOTS.getItemMeta();
-                bootsMeta.setColor(Color.RED);
-                LEATHER_BOOTS.setItemMeta(bootsMeta);
-
-                LeatherArmorMeta pantsMeta = (LeatherArmorMeta) LEATHER_PANTS.getItemMeta();
-                pantsMeta.setColor(Color.RED);
-                LEATHER_PANTS.setItemMeta(pantsMeta);
-
-                LeatherArmorMeta chestplateMeta = (LeatherArmorMeta) LEATHER_CHESTPLATE.getItemMeta();
-                chestplateMeta.setColor(Color.RED);
-                LEATHER_CHESTPLATE.setItemMeta(chestplateMeta);
-            }
-
-            // Make sure you actually set their armour!
-            p.getInventory().setBoots(LEATHER_BOOTS);
-            p.getInventory().setLeggings(LEATHER_PANTS);
-            p.getInventory().setChestplate(LEATHER_CHESTPLATE);
-            p.getInventory().setHelmet(LEATHER_HELMET);
-```
-For this to work you must ```import org.bukkit.inventory.meta.LeatherArmorMeta;````
 
 ### I want stuff like the Grappling hook in my map! 
 
