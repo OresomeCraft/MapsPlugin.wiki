@@ -55,16 +55,12 @@ IRON_SWORD being the declared variable for an iron sword.
 ```java
     @EventHandler
     public void protection(org.bukkit.event.block.BlockBreakEvent event) {
-        org.bukkit.Block b = event.getBlock();
+        org.bukkit.block.Block b = event.getBlock();
         int mat = b.getTypeId();
-        Location loc = b.getLocation();
-        if (loc.getWorld().getName().equals(name)) {
-            if (contains(loc, x1, x2, y1, y2, z1, z2) {
-                if (mat == 43 || mat == 44 || mat == 35 || mat == 42
-                        || mat == 49 || mat == 123 || mat == 69 || mat == 124) {
-
-                    event.setCancelled(true);
-                }
+        if (event.getBlock().getLocation().getWorld().getName().equals(name)) {
+            if (mat == 43 || mat == 44 || mat == 35 || mat == 42
+                    || mat == 49 || mat == 123 || mat == 69 || mat == 124) {
+                event.setCancelled(true);
             }
         }
     }
@@ -79,8 +75,7 @@ mat - Get the block being hit
 
 Again, these topics are more suited for people who have more of a clue what they're doing. If you would like to have this but don't know how to do it yourself, just leave a comment (using // <Text here> ) in the class file explaining what blocks you don't want them to be able to break.
 
-
-### Setting an item's description (Naming items continued..)
+### Setting an item's description
 Not only can you set the item's name, but you can also give it a description (lore). The description is basically shown where an enchantment would be shown.
 ```java
     ItemMeta egg_hypno = EGG_HYPNO.getItemMeta(); // Get the item's metadata
@@ -100,7 +95,7 @@ This can help create some oresome visual effects. I highly recommend people expe
     public void arrowBoom(org.bukkit.event.entity.ProjectileHitEvent event) {
         org.bukkit.entity.Entity arrow = event.getEntity();
         World world = Bukkit.getWorld(name);
-        if (Utility.getArena().equals(name)) {
+        if (getArena().equals(name)) {
             if (arrow instanceof org.bukkit.entity.Arrow) {
                 world.playEffect(arrow.getLocation(), org.bukkit.Effect.STEP_SOUND, 8);
             }
@@ -111,49 +106,16 @@ You can make this play any sort of particles, but you'll need to do your own res
 
 You may also notice the if statement that makes sure this is an arrow, you could change this to say snowballs, it's up to you!
 
-### Prevent certain items from dropping on player death
-This can help prevent player's inventory getting cluttered with useless (spawn kit) items.
-```java
-    @EventHandler
-    public void death(org.bukkit.event.entity.PlayerDeathEvent event) {
-        Player p = event.getEntity();
-
-        for (ItemStack item : event.getDrops()) {
-            Material mat = item.getType();
-
-            if (mat == Material.IRON_SWORD
-                    || mat == Material.BOW
-                    || mat == Material.IRON_BOOTS
-                    || mat == Material.IRON_LEGGINGS
-                    || mat == Material.IRON_CHESTPLATE
-                    || mat == Material.IRON_HELMET
-                    || mat == Material.FISHING_ROD
-                    || mat == Material.STONE_SPADE
-                    || mat == Material.IRON_PICKAXE || mat == Material.ARROW
-                    || mat == Material.BLAZE_ROD || mat == Material.SKULL_ITEM
-                    || mat == Material.LEATHER_LEGGINGS
-                    || mat == Material.LEATHER_BOOTS
-                    || mat == Material.LEATHER_CHESTPLATE
-                    || mat == Material.EMERALD || mat == Material.STONE_HOE) {
-
-                item.setType(Material.AIR);
-            }
-        }
-    }
-```
-This code here prevents a number of items from being dropped on death. (The '||' stands for 'OR')
-
 ### Making particles follow an entity (in this case an arrow)
 ```java
     public int particles;
-
     @EventHandler
     public void arrowParticles(org.bukkit.event.world.WorldLoadEvent event) {
         if (event.getWorld().getName().equals(name)) {
             particles = Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new Runnable() {
                 public void run() {
                     World world = Bukkit.getWorld(name);
-                    if (Utility.getArena().equals(name)) {
+                    if (getArena().equals(name)) {
                         for (org.bukkit.entity.Entity arrow : world.getEntities()) {
                             if (arrow != null) {
                                 if (arrow instanceof org.bukkit.entity.Arrow) {
@@ -168,7 +130,7 @@ This code here prevents a number of items from being dropped on death. (The '||'
     }
 
     @EventHandler
-    public void cancelParticles(com.oresomecraft.OresomeBattles.events.BattleEndEvent event) {
+    public void cancelParticles(com.oresomecraft.OresomeBattles.api.events.BattleEndEvent event) {
         Bukkit.getScheduler().cancelTask(particles);
     }
 ```
@@ -180,14 +142,10 @@ Getting lots of arrows everywhere? They can be automatically removed!
     @EventHandler
     public void arrowAway(org.bukkit.event.entity.ProjectileHitEvent event) {
         org.bukkit.entity.Entity projectile = event.getEntity();
-        Location loc = p.getLocation();
-        org.bukkit.Block b = loc.getBlock();
-        Material mat = b.getType();
-
+        Location loc = projectile.getLocation();
         if (loc.getWorld().getName().equals(name)) {
-
             if (projectile instanceof org.bukkit.entity.Arrow) {
-                org.bukkit.entity.Arrow a = (Arrow) p;
+                org.bukkit.entity.Arrow a = (org.bukkit.entity.Arrow) projectile;
                 a.remove();
             }
         }
