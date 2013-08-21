@@ -34,12 +34,18 @@ Add the following code to the constructor:
 ```
 STONE_SWORD and STONE_AXE can obviously be replaced with the materials you want and you can add as many more as you like, separated by comma's. Materials can be found here: http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html 
 
-### Lock the time to a specific time
+### Lock the map to a specific time
 Add the following code to the constructor:
 ```java
     lockTime("night");
 ```
 The accepted times are "day", "night" and "dawn".
+
+### Disable ender pearl damage
+Add the following code to the constructor:
+```java
+    disablePearlDamage(true);
+```
 
 ## Inventory Utilities
 
