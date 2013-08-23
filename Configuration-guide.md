@@ -23,7 +23,7 @@ The code below only needs to be slightly changed. Simply change where it says "A
 public class Arctic extends BattleMap implements, IBattleMap Listener {
 
     public Arctic() {
-        setDetails(this, name, fullName, creators, modes);
+        super.initiate(this, name, fullName, creators, modes);
     }
 ```
 Below defines the basic details of this map
