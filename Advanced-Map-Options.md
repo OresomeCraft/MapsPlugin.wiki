@@ -9,8 +9,7 @@ Your constructor looks something like this:
 
 ```java
     public SomeMap() {
-        super.initiate(this);
-        setDetails(name, fullName, creators, modes);
+        super.initiate(this, name, fullName, creators, modes);
         setAllowBuild(false); // <-- Disables block breaking and placing!
     }
 ```
