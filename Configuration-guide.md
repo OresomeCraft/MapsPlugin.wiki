@@ -23,8 +23,7 @@ The code below only needs to be slightly changed. Simply change where it says "A
 public class Arctic extends BattleMap implements, IBattleMap Listener {
 
     public Arctic() {
-        super.initiate(this);
-        setDetails(name, fullName, creators, modes);
+        setDetails(this, name, fullName, creators, modes);
     }
 ```
 Below defines the basic details of this map
@@ -45,9 +44,7 @@ Each team has their own defined spawn points. If more than one is defined, the p
 #### TDM spawn points
 
 ```java
-    public void readyTDMSpawns() { // Method to prepare TDM spawns.
-        World w = Bukkit.getServer().getWorld(name); // Get world name. (Don't need to change)
-
+    public void readyTDMSpawns() { // Method to prepare TDM/CTF/KoTH spawns.
         // Add red spawn points.
         redSpawns.add(new Location(w, X, Y, Z, YAW, 0);
         redSpawns.add(new Location(w, -141, 66, -1142, -152, 0));
@@ -55,10 +52,6 @@ Each team has their own defined spawn points. If more than one is defined, the p
         // Add blue spawn points.
         blueSpawns.add(new Location(w, X, Y, Z, YAW, 0);
         blueSpawns.add(new Location(w, -127, 70, -1158, -162, 0));
-
-        // Adds spawns. (Don't modify)
-        setRedSpawns(name, redSpawns);
-        setBlueSpawns(name, blueSpawns);
 
         // CTF stuff - Optional, put this here if you want CTF on your map!
         Location redFlag = new Location(w, 0, 1, -10); // Location of the red team's flag (X, Y, Z)
@@ -82,10 +75,7 @@ Simply replace these variables with the actual values of the coordinates. You ma
 #### FFA spawn points
 
 ```java
-    public void readyFFASpawns() { // Method to prepare TDM spawns.
-
-        World w = Bukkit.getServer().getWorld(name); // Get world name. (Don't need to change)
-
+    public void readyFFASpawns() { // Method to prepare FFA/Infection spawns.
         // Set Free for all spawn points.
         FFASpawns.add(new Location(w, X, Y, Z, YAW, 0);
         FFASpawns.add(new Location(w, X, Y, Z, YAW, 0);
@@ -94,9 +84,6 @@ Simply replace these variables with the actual values of the coordinates. You ma
         FFASpawns.add(new Location(w, X, Y, Z, YAW, 0);
         FFASpawns.add(new Location(w, -125, 71, -1132, -95, 0));
         FFASpawns.add(new Location(w, -101, 71, -1159, -51, 0));
-
-        // Add spawns to list. (Don't change!)
-        setFFASpawns(name, FFASpawns);
     }
 ```
 The same goes for adding FFA spawns, however these spawns are used for all players. This is practically the same as configuring the TDM spawn points, just replace the variables as follows.
