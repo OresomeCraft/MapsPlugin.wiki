@@ -139,6 +139,8 @@ Material.IRON_SWORD: Getting the actual item.
 
 1: Amount of that item to give.
 
+For a full list of materials, see http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html
+
 ### Defining the region
 ```java
     // Region. (Top corner block and bottom corner block.
