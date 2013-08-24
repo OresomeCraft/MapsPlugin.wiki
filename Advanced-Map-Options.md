@@ -1,7 +1,6 @@
 There are many more things you can do with these map configurations, this is one of the great benefits of having it coded in Java. Please note that these examples will have less documentation than the configuration explained above.
 
-**Wait what? Why don't you guys import the classes in these examples??** To make it more copy/paste friendly. Many people were submitting maps containing this code, without importing the required classes. Remember, at the top of the page of your configuration file, you need to:
-```import (required class);```
+**Wait what? Why don't you guys import the classes in these examples??** To make it more copy/paste friendly. Many people were submitting maps containing this code, without importing the required classes. Remember, at the top of the page of your configuration file, you need to ```import (required class);```
 
 If you need any help with this, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/OresomeBattles-Maps for a list of team members.
 
