@@ -1,5 +1,5 @@
 [Map Configuration Guide]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Configuration-guide
-So you've build your map, done (or about to do) the config for it, but don't know how to actually submit it. It's easy! Make sure you read the [Map Configuration Guide] before reading this!
+So you've built your map, done (or about to do) the config for it, but don't know how to actually submit it. It's easy! Make sure you read the [Map Configuration Guide] before reading this!
 
 ### Getting started
 
@@ -23,7 +23,7 @@ To the right of the package path, there will be a small paper logo with a '+' on
 
 After doing that, you will be taken to an editor.
 
-Copy and paste your config file into the editor. We recommend you write your config file with a text editor such as Notepad++, however you can just edit it on the online editor (not recommended).
+Copy and paste your config file into the editor. We recommend you write your config file with a text editor such as Notepad++, however you can just edit it on the online editor (not recommended). Remember to rename your file to YourMapName.java!
 
 ![Editor](http://i.imgur.com/MR513Aq.png)
 
@@ -41,7 +41,7 @@ To push the changes to your fork of the repo, scroll down to where it has the co
 
 #### Submitting the pull request
 
-A pull request means that you want to merge changes from your repo into the central repo. To open a pull request with your changes click on the 'Pull Request' button in the top right corner.
+A pull request means that you want to merge changes from your repo into the central repo. To open a pull request with your changes click on the 'Pull Request' button in the top right corner. If you don't create a pull request, and just leave your new map configuration under your own account, it won't be added, as we won't see it.
 
 ![OpenThatPullReq](http://i.imgur.com/q60kYp5.png)
 
@@ -55,5 +55,6 @@ Once filled in and a download link to the map has been supplied, click "Submit p
 
 Once submitted a pull request and issue will be opened on our main repo. We will look over the config file and comment on anything that needs to be changed or can be improved. Make sure you actively check your Github notifications to keep up to date on the discussion. (The little dot next to the Github logo)
 
-If you would like to talk to a developer (mainly Zachoz), jump on IRC and ask there and we'll be more than happy to help!
+If you would like to talk to a developer (mainly Zachoz), or a member of the MapDev team, just jump on IRC and we'll be more than happy to help!
 
+Don't know how to get to IRC? See http://oresomecraft.com/pages/chat/
