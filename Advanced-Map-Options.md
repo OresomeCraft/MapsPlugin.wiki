@@ -1,9 +1,13 @@
 There are many more things you can do with these map configurations, this is one of the great benefits of having it coded in Java. Please note that these examples will have less documentation than the configuration explained above.
 
-**Wait what? Why don't you guys just import the classes?** To make it more copy/paste friendly. Many people were submitting maps with this code in it without importing the classes.
+**Wait what? Why don't you guys import the classes in these examples??** To make it more copy/paste friendly. Many people were submitting maps containing this code, without importing the required classes. Remember, at the top of the page of your configuration file, you need to:
+```java
+import (required class);
+```
+If you need any help with this, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/OresomeBattles-Maps for a list of team members.
 
 ## Attributes
-You're able to define map configuration attributes in your map class file's constructer.
+You're able to define map configuration attributes in your map file's constructor.
 
 Your constructor looks something like this:
 
@@ -15,33 +19,33 @@ Your constructor looks something like this:
 ```
 
 ### Disable block breaking and placing
-Add the following code to the constructor:
+To disable block breaking/placing, add the following code to the constructor:
 ```java
     setAllowBuild(false);
 ```
 
 ### Set TDM play time
-Add the following code to the constructor:
+To set play time, add the following code to the constructor:
 ```java
     setTDMTime(10); // Sets play time to 10 minutes
 ```
 
 ### Disable certain item drops
-Add the following code to the constructor:
+To disable certain drops, add the following code to the constructor:
 ```java
     disableDrops(new Material[]{Material.STONE_SWORD, Material.STONE_AXE});
 ```
 STONE_SWORD and STONE_AXE can obviously be replaced with the materials you want and you can add as many more as you like, separated by comma's. Materials can be found here: http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html 
 
 ### Lock the map to a specific time
-Add the following code to the constructor:
+To lock the map to a specific time, add the following code to the constructor:
 ```java
     lockTime("night");
 ```
 The accepted times are "day", "night" and "dawn".
 
 ### Disable ender pearl damage
-Add the following code to the constructor:
+To disable enderpearl damage, add the following code to the constructor:
 ```java
     disablePearlDamage(true);
 ```
@@ -53,10 +57,10 @@ Armour can be coloured according to a player's team by adding the following code
 ```java
 InvUtils.colourArmourAccordingToTeam(p, new ItemStack[]{LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_PANTS, LEATHER_BOOTS});
 ```
-LEATHER_HELMET, etc being the armour variables you defined. Make sure this is run before p.setBoots(), etc is called!
+LEATHER_HELMET, etc being the armour variables you defined. Make sure this is run before ```p.setBoots()```, etc is called!
 
 ### Naming an item
-An item can easily be named by running the following code before adding the item to their inventory:
+An item can easily be named by running the following code before adding the item to their inventory (This code needs to be added before ```i.setItem()``` etc):
 ```java
 InvUtils.nameItem(IRON_SWORD, ChatColor.RED + "Blade of death!");
 ```
@@ -85,7 +89,7 @@ mat - Get the block being hit
 
 || - Or operator
 
-Again, these topics are more suited for people who have more of a clue what they're doing. If you would like to have this but don't know how to do it yourself, just leave a comment (using // <Text here> ) in the class file explaining what blocks you don't want them to be able to break.
+Again, these topics are more suited for people who have more of a clue what they're doing. If you would like to have this but don't know how to do it yourself, just leave a comment (using // <Text here> ) in the class file explaining what blocks you don't want them to be able to break, or ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/OresomeBattles-Maps for a list of team members.
 
 ### Setting an item's description
 Not only can you set the item's name, but you can also give it a description (lore). The description is basically shown where an enchantment would be shown.
