@@ -18,7 +18,7 @@ Follow the step by step guide below to sucessfully configure your own OresomeBat
 First off, copy the Template.java file, you can get that from [HERE][]
 ### Basic map details
 
-The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map.
+The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. OresomeMap.java.
 ```java
 public class Arctic extends BattleMap implements, IBattleMap Listener {
 
@@ -39,7 +39,7 @@ Below defines the basic details of this map
 As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF and Gamemode.KOTH
 
 ### Setting spawn points
-Each team has their own defined spawn points. If more than one is defined, the plugin will automatically spawn players between each of them. 
+Each team has their own defined spawn points. If more than one spawn point is defined, the plugin will automatically spawn players at each spawnpoint. 
 
 #### TDM spawn points
 
@@ -68,7 +68,7 @@ Y - Y coordinate
 
 Z - Z coordinate
 
-YAW - Direction. (The number next to the compass direction in the F3 menu)
+YAW - Direction. (The number to the right of the compass direction in the F3 menu)
 
 Simply replace these variables with the actual values of the coordinates. You may have as many or as little TDM spawn points as you wish, but there of course must be at least one. Easy, right?
 
