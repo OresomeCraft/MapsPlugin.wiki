@@ -38,10 +38,10 @@ Below defines the basic details of this map
 ```
 
 As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF and Gamemode.KOTH
-
+*****
 ### Setting spawn points
 Each team has their own defined spawn points. If more than one spawn point is defined, the plugin will automatically spawn players at each spawnpoint. 
-*****
+
 #### TDM/team based gamemode spawn points
 
 ```java
@@ -73,7 +73,6 @@ YAW - Direction. (The number to the right of the compass direction in the F3 men
 
 Simply replace these variables with the actual values of the coordinates. You may have as many or as little TDM spawn points as you wish, but there of course must be at least one. Easy, right?
 
-*****
 #### FFA/Infection/LMS spawn points
 
 ```java
