@@ -67,7 +67,7 @@ The (in?)famous gun found on Wartown.
     @SuppressWarnings("deprecation")
     @EventHandler(priority = EventPriority.NORMAL)
     public void gun(org.bukkit.event.player.PlayerInteractEvent event) {
-        Player p = event.getPlayer();
+        org.bukkit.entity.Player p = event.getPlayer();
         Location loc = p.getLocation();
         org.bukkit.event.block.Action a = event.getAction();
         ItemStack i = p.getItemInHand();
@@ -76,7 +76,7 @@ The (in?)famous gun found on Wartown.
         final World world = loc.getWorld();
         String name = p.getName();
 
-        if (battles.spectator.contains(name)) {
+        if (BattlePlayer.getBattlePlayer(name).isSpectator()) {
             event.setCancelled(true);
         } else {
             if (loc.getWorld().getName().equals(name)) {
@@ -109,9 +109,9 @@ The enderbow used on Xenon. This can be used to shoot any projectile too!
 ```java
     @EventHandler
     public void onFireBow(org.bukkit.event.entity.EntityShootBowEvent event) {
-        if (com.oresomecraft.OresomeBattles.BattleHandler.activeArena.equals(name)) {
+        if (getArena().equals(name)) {
             if (event.getEntityType() == org.bukkit.entity.EntityType.PLAYER) {
-                Player player = (Player) event.getEntity();
+                org.bukkit.entity.Player player = (org.bukkit.entity.Player) event.getEntity();
                 if (player.getInventory().contains(Material.ARROW)) {
                     event.setCancelled(true);
                     player.getInventory().removeItem(new ItemStack(Material.ARROW, 1));
@@ -185,189 +185,24 @@ The Turrets found in Spire. (Stand on top of them, your arrows become explosive)
         org.bukkit.entity.Entity projectile = event.getEntity();
         World w = projectile.getWorld();
         Location hit = projectile.getLocation();
-
         if (hit.getWorld().getName().equals(name)) {
-
             if (projectile instanceof org.bukkit.entity.Arrow) {
                 org.bukkit.entity.Arrow arrow = (org.bukkit.entity.Arrow) projectile;
                 org.bukkit.entity.Entity shooter = arrow.getShooter();
                 Location l = shooter.getLocation();
-                Block bl = l.getBlock();
-                Block b = bl.getRelative(org.bukkit.block.BlockFace.DOWN, 2);
+                org.bukkit.block.Block bl = l.getBlock();
+                org.bukkit.block.Block b = bl.getRelative(org.bukkit.block.BlockFace.DOWN, 2);
                 Material mat = b.getType();
-
-                if (shooter instanceof Player) {
-                    Player p = (Player) shooter;
+                if (shooter instanceof org.bukkit.entity.Player) {
+                    org.bukkit.entity.Player p = (org.bukkit.entity.Player) shooter;
                     ItemStack is = p.getItemInHand();
                     Material i = is.getType();
-
                     if (i == Material.BOW && mat == Material.SPONGE) {
                         w.createExplosion(hit, 2);
                         Bukkit.getWorld(name).playEffect(arrow.getLocation(), org.bukkit.Effect.STEP_SOUND, 10);
-
                     }
                 }
             }
         }
     }
-```
-
-
-### C4
-The C4 found on Wartown
-
-```java
-    java.util.Map<Player, Block> placer = new java.util.HashMap<Player, Block>();
-    java.util.Map<Block, Player> placerB = new java.util.HashMap<Block, Player>();
-
-    @SuppressWarnings("deprecation")
-    @EventHandler(priority = EventPriority.NORMAL)
-    public void c4(org.bukkit.event.player.PlayerInteractEvent event) {
-
-        Player p = event.getPlayer();
-        Location loc = p.getLocation();
-        org.bukkit.event.block.Action a = event.getAction();
-        ItemStack i = p.getItemInHand();
-        Material tool = i.getType();
-        org.bukkit.block.BlockFace face = event.getBlockFace();
-        Inventory inv = p.getInventory();
-        String name = p.getName();
-
-        if (!GameUtils.isSpectator(name)) {
-
-            if (contains(loc, x1, x2, y1, y2, z1, z2)) {
-                if (tool == Material.LEATHER) {
-
-                    if (a == org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) {
-
-                        Block b = event.getClickedBlock();
-                        Block place = b.getRelative(face);
-
-                        if (!placerB.containsValue(p)) {
-
-                            place.setType(Material.BRICK);
-                            p.playSound(loc, org.bukkit.Sound.STEP_GRAVEL, 1, 1);
-
-                            placer.put(p, place);
-                            placerB.put(place, p);
-
-                        }
-                    }
-
-                }
-
-                if (a == org.bukkit.event.block.Action.RIGHT_CLICK_AIR) {
-
-                    if (placer.containsKey(p) && placerB.containsValue(p)) {
-
-                        Block charge = placer.get(p);
-                        Location chargeloc = charge.getLocation();
-                        World w = charge.getWorld();
-                        p.playSound(loc, org.bukkit.Sound.CLICK, 1, 1);
-                        w.createExplosion(chargeloc, 4);
-
-                        ItemStack LEATHER = new ItemStack(Material.LEATHER, 1);
-                        org.bukkit.inventory.meta.ItemMeta leather = LEATHER.getItemMeta();
-                        leather.setDisplayName(org.bukkit.ChatColor.BLUE + "C4");
-                        LEATHER.setItemMeta(leather);
-
-                        inv.removeItem(LEATHER);
-                        p.updateInventory();
-                        placer.remove(p);
-                        placerB.remove(charge);
-
-                    }
-                }
-            }
-        }
-    }
-
-    @SuppressWarnings("deprecation")
-    @EventHandler(priority = EventPriority.NORMAL)
-    public void c4premature(org.bukkit.event.entity.ProjectileHitEvent event) {
-        org.bukkit.entity.Projectile p = event.getEntity();
-        World w = p.getWorld();
-        World world = Bukkit.getWorld(name);
-        if (event.getEntity().getWorld().getName().equals(name)) {
-            if (p instanceof org.bukkit.entity.Arrow) {
-                world.playEffect(p.getLocation(), org.bukkit.Effect.STEP_SOUND, 10);
-            }
-        }
-
-        Location loc = p.getLocation();
-        Block b = loc.getBlock();
-        Block bD = b.getRelative(org.bukkit.block.BlockFace.DOWN);
-        Block bU = b.getRelative(org.bukkit.block.BlockFace.UP);
-        Block bE = b.getRelative(org.bukkit.block.BlockFace.EAST);
-        Block bW = b.getRelative(org.bukkit.block.BlockFace.WEST);
-        Block bN = b.getRelative(org.bukkit.block.BlockFace.NORTH);
-        Block bS = b.getRelative(org.bukkit.block.BlockFace.SOUTH);
-
-        ItemStack LEATHER = new ItemStack(Material.LEATHER, 1);
-        org.bukkit.inventory.meta.ItemMeta leather = LEATHER.getItemMeta();
-        leather.setDisplayName(org.bukkit.ChatColor.BLUE + "C4");
-        LEATHER.setItemMeta(leather);
-
-        if (contains(loc, x1, x2, y1, y2, z1, z2)) {
-
-            if (placer.containsValue(b)) {
-                Player own = placerB.get(b);
-                Inventory i = own.getInventory();
-                i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(b);
-
-            } else if (placer.containsValue(bD)) {
-                Player own = placerB.get(bD);
-                Inventory i = own.getInventory();
-                i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(bD);
-
-            } else if (placer.containsValue(bU)) {
-                Player own = placerB.get(bU);
-                Inventory i = own.getInventory();
-                i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(bU);
-
-            } else if (placer.containsValue(bE)) {
-                Player own = placerB.get(bE);
-                Inventory i = own.getInventory();
-                i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(bE);
-
-            } else if (placer.containsValue(bW)) {
-                Player own = placerB.get(bW);
-                // Inventory i = own.getInventory();
-                // i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(bW);
-
-            } else if (placer.containsValue(bN)) {
-                Player own = placerB.get(bN);
-                Inventory i = own.getInventory();
-                i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(bN);
-
-            } else if (placer.containsValue(bS)) {
-                Player own = placerB.get(bS);
-                // Inventory i = own.getInventory();
-                // i.removeItem(LEATHER);
-                own.updateInventory();
-                w.createExplosion(loc, 4);
-                placerB.remove(bS);
-
-            }
-        }
-    }
-
 ```
