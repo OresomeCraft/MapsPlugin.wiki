@@ -47,7 +47,7 @@ To disable enderpearl damage, add the following code to the constructor:
 ```java
     disablePearlDamage(true);
 ```
-
+*****
 ## Inventory Utilities
 
 ### Colour leather armour according to team
@@ -63,7 +63,7 @@ An item can easily be named by running the following code before adding the item
 InvUtils.nameItem(IRON_SWORD, ChatColor.RED + "Blade of death!");
 ```
 IRON_SWORD being the declared variable for an iron sword.
-
+*****
 ## Abilities / Effects
 ### Disable breaking of certain blocks
 ```java
