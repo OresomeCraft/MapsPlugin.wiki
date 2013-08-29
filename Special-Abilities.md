@@ -3,7 +3,7 @@ This page has the snippets for all the special effects currently used on our map
 ### Grappling Hook
 The grappling hook found in Casa de Perro.
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void fishing(org.bukkit.event.player.PlayerFishEvent event) {
         Material mat = event.getPlayer().getItemInHand().getType();
         if (event.getPlayer().getLocation().getWorld().getName().equals(name) && mat == Material.FISHING_ROD
@@ -11,7 +11,7 @@ The grappling hook found in Casa de Perro.
             event.getPlayer().launchProjectile(org.bukkit.entity.Snowball.class);
     }
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void grapple(org.bukkit.event.entity.ProjectileHitEvent event) {
         org.bukkit.entity.Entity proj = event.getEntity();
         Location hit = proj.getLocation();
@@ -57,7 +57,7 @@ The grappling hook found in Casa de Perro.
 The (in?)famous gun found on Wartown.
 ```java
     @SuppressWarnings("deprecation")
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void gun(org.bukkit.event.player.PlayerInteractEvent event) {
         org.bukkit.entity.Player p = event.getPlayer();
         Location loc = p.getLocation();
@@ -120,7 +120,7 @@ The enderbow used on Xenon. This can be used to shoot any projectile too!
 ### Ice Hook
 The Ice Hook found on Arctic
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void icePick(org.bukkit.event.player.PlayerInteractEvent event) {
         org.bukkit.entity.Player p = event.getPlayer();
         ItemStack i = p.getItemInHand();
@@ -149,7 +149,7 @@ The Ice Hook found on Arctic
 The Nuke (Egg) found in Spire.
 
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void superEgg(org.bukkit.event.player.PlayerEggThrowEvent event) {
         org.bukkit.entity.Egg egg = event.getEgg();
         World w = egg.getWorld();
@@ -172,7 +172,7 @@ The Nuke (Egg) found in Spire.
 The Turrets found in Spire. (Stand on top of them, your arrows become explosive)
 
 ```java
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler
     public void explodingArrow(org.bukkit.event.entity.ProjectileHitEvent event) {
         org.bukkit.entity.Entity projectile = event.getEntity();
         World w = projectile.getWorld();
