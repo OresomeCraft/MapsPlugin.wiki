@@ -53,7 +53,6 @@ The grappling hook found in Casa de Perro.
                         else if (hitz == locz) co[2] = 0;
 
                         p.setVelocity(new org.bukkit.util.Vector(co[0], co[1], co[2]));
-
                     }
                 }
             }
@@ -131,32 +130,22 @@ The Ice Hook found on Arctic
 ```java
     @EventHandler(priority = EventPriority.NORMAL)
     public void icePick(org.bukkit.event.player.PlayerInteractEvent event) {
-        Player p = event.getPlayer();
+        org.bukkit.entity.Player p = event.getPlayer();
         ItemStack i = p.getItemInHand();
         Material mat = i.getType();
         org.bukkit.event.block.Action a = event.getAction();
         Location loc = p.getLocation();
 
-        ItemStack STONE_HOE = new ItemStack(Material.STONE_HOE, 1);
-        org.bukkit.inventory.meta.ItemMeta stone_hoe = STONE_HOE.getItemMeta();
-        stone_hoe.setDisplayName(org.bukkit.ChatColor.BLUE + "Ice hook");
-        STONE_HOE.setItemMeta(stone_hoe);
-        World world = Bukkit.getWorld(name);
-
-        if (loc.getWorld().getName().equals(name)) {
-            if (mat == Material.STONE_HOE) {
-                if (a == org.bukkit.event.block.Action.LEFT_CLICK_BLOCK) {
-                    org.bukkit.block.BlockFace f = event.getBlockFace();
-                    Block b = event.getClickedBlock();
-                    Material Bmat = b.getType();
-                    if (Bmat == Material.STONE || Bmat == Material.ICE) {
-                        if (f != org.bukkit.block.BlockFace.UP && f != org.bukkit.block.BlockFace.DOWN) {
-                            p.setVelocity(new org.bukkit.util.Vector(0, 1, 0));
-                            p.setFallDistance(0);
-                            world.playEffect(b.getLocation(), org.bukkit.Effect.STEP_SOUND, 79);
-                        }
-                    }
-                }
+        if (loc.getWorld().getName().equals(name) && mat == Material.STONE_HOE &&
+                a == org.bukkit.event.block.Action.LEFT_CLICK_BLOCK) {
+            org.bukkit.block.BlockFace f = event.getBlockFace();
+            org.bukkit.block.Block b = event.getClickedBlock();
+            Material Bmat = b.getType();
+            if (Bmat == Material.STONE || Bmat == Material.ICE && f != org.bukkit.block.BlockFace.UP
+                    && f != org.bukkit.block.BlockFace.DOWN) {
+                p.setVelocity(new org.bukkit.util.Vector(0, 1, 0));
+                p.setFallDistance(0);
+                w.playEffect(b.getLocation(), org.bukkit.Effect.STEP_SOUND, 79);
             }
         }
     }
