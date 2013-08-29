@@ -16,6 +16,7 @@ Follow the step by step guide below to sucessfully configure your own OresomeBat
 
 [HERE]:https://github.com/OresomeCraft/OresomeBattles-Maps/blob/master/Template.java
 First off, copy the Template.java file, you can get that from [HERE][]
+*****
 ### Basic map details
 
 The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. OresomeMap.java.
@@ -40,8 +41,8 @@ As you can see you're able to set which game modes the map can play. Current ava
 
 ### Setting spawn points
 Each team has their own defined spawn points. If more than one spawn point is defined, the plugin will automatically spawn players at each spawnpoint. 
-
-#### TDM spawn points
+*****
+#### TDM/team based gamemode spawn points
 
 ```java
     public void readyTDMSpawns() { // Method to prepare TDM/CTF/KoTH spawns.
@@ -72,7 +73,8 @@ YAW - Direction. (The number to the right of the compass direction in the F3 men
 
 Simply replace these variables with the actual values of the coordinates. You may have as many or as little TDM spawn points as you wish, but there of course must be at least one. Easy, right?
 
-#### FFA spawn points
+*****
+#### FFA/Infection/LMS spawn points
 
 ```java
     public void readyFFASpawns() { // Method to prepare FFA/Infection spawns.
@@ -92,6 +94,7 @@ FFASpawns is also where the Infection spawns are defined. FFA and Infection shar
 
 **Note:** ALL maps must have the FFA method with at least one spawn defined. This is what OresomeBattles uses to teleport spectators!
 
+*****
 ###Inventories
 Out of all things here inventories are probably the most complex, but they're actually super simple!
 
@@ -140,7 +143,7 @@ Material.IRON_SWORD: Getting the actual item.
 1: Amount of that item to give.
 
 For a full list of materials, see http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html
-
+*****
 ### Defining the region
 ```java
     // Region. (Top corner block and bottom corner block.
@@ -155,7 +158,7 @@ For a full list of materials, see http://jd.bukkit.org/dev/apidocs/org/bukkit/Ma
     public int z2 = -1125; // Z location
 ```
 This is very important, it allows for the plugin to make specific checks and make sure things are only happening inside this specific map. Simple get the block locations from the top left and the bottom right corner.
-
+*****
 ### End of basic map configuration.
 No really, that's it. The map is configured! (To a basic level anyway, usually this is sufficient, though.)
 
