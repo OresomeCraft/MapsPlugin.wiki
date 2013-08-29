@@ -7,17 +7,13 @@ The grappling hook found in Casa de Perro.
     @EventHandler(priority = EventPriority.NORMAL)
     public void fishing(org.bukkit.event.player.PlayerFishEvent event) {
         org.bukkit.event.player.PlayerFishEvent.State state = event.getState();
-        Player p = event.getPlayer();
+        org.bukkit.entity.Player p = event.getPlayer();
         ItemStack is = p.getItemInHand();
         Material mat = is.getType();
         Location loc = p.getLocation();
-        if (loc.getWorld().getName().equals(name)) {
-            if (mat == Material.FISHING_ROD) {
-                if (state == State.IN_GROUND) {
-                    p.launchProjectile(Snowball.class);
-                }
-            }
-        }
+        if (loc.getWorld().getName().equals(name) && mat == Material.FISHING_ROD
+                && state == org.bukkit.event.player.PlayerFishEvent.State.IN_GROUND)
+            p.launchProjectile(org.bukkit.entity.Snowball.class);
     }
 
     @EventHandler(priority = EventPriority.NORMAL)
@@ -26,20 +22,16 @@ The grappling hook found in Casa de Perro.
         Location hit = proj.getLocation();
         if (hit.getWorld().getName().equals(name)) {
             if (proj instanceof org.bukkit.entity.Snowball) {
-
                 org.bukkit.entity.Snowball fish = (org.bukkit.entity.Snowball) proj;
                 org.bukkit.entity.Entity shooter = fish.getShooter();
-
-                if (shooter instanceof Player) {
-
-                    Player p = (Player) shooter;
+                if (shooter instanceof org.bukkit.entity.Player) {
+                    org.bukkit.entity.Player p = (org.bukkit.entity.Player) shooter;
                     Location loc = p.getLocation();
                     ItemStack is = p.getItemInHand();
                     Material mat = is.getType();
                     if (mat == Material.FISHING_ROD) {
                         p.setFallDistance(0);
                         p.playSound(loc, org.bukkit.Sound.ARROW_HIT, 1, 1);
-
                         int hitx = hit.getBlockX();
                         int hity = hit.getBlockY();
                         int hitz = hit.getBlockZ();
@@ -48,29 +40,17 @@ The grappling hook found in Casa de Perro.
                         int locz = loc.getBlockZ();
                         double co[] = new double[3];
 
-                        if (hitx > locx) {
-                            co[0] = 1.2;
-                        } else if (hitx < locx) {
-                            co[0] = -1.2;
-                        } else if (hitx == locx) {
-                            co[0] = 0;
-                        }
+                        if (hitx > locx) co[0] = 1.2;
+                        else if (hitx < locx) co[0] = -1.2;
+                        else if (hitx == locx) co[0] = 0;
 
-                        if (hity > locy) {
-                            co[1] = 1.4;
-                        } else if (hity < locy) {
-                            co[1] = -0.8;
-                        } else if (hity == locy) {
-                            co[1] = 0;
-                        }
+                        if (hity > locy) co[1] = 1.4;
+                        else if (hity < locy) co[1] = -0.8;
+                        else if (hity == locy) co[1] = 0;
 
-                        if (hitz > locz) {
-                            co[2] = 1.2;
-                        } else if (hitz < locz) {
-                            co[2] = -1.2;
-                        } else if (hitz == locz) {
-                            co[2] = 0;
-                        }
+                        if (hitz > locz) co[2] = 1.2;
+                        else if (hitz < locz) co[2] = -1.2;
+                        else if (hitz == locz) co[2] = 0;
 
                         p.setVelocity(new org.bukkit.util.Vector(co[0], co[1], co[2]));
 
@@ -402,4 +382,3 @@ The C4 found on Wartown
     }
 
 ```
-
