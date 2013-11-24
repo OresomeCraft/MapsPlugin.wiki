@@ -3,16 +3,16 @@
 Well, you've found your way to our maps repository, so there's a good start.
 
 ### What is this repo?
-This repo stores our OresomeBattles-Maps plugin. Currently there are two pieces to OresomeBattles. OresomeBattles is the core plugin that handles majority of the functions, and this plugin specifically handles the maps.
+This repo stores our Maps plugin. Currently there are two pieces to OresomeBattles. OresomeBattles is the core plugin that handles majority of the functions, and this plugin specifically handles the maps.
 
 ### Okay, that's cool. How can I configure my own map?
 All OresomeBattles map configurations are done in Java. This allows much more flexibility and customisation for each map.
 Most people will see the word "Java" and think "OMG! CODE! COODE!", but trust me, it's really simple.
-Below will be a step by step guide of how to configure it, and then even submit it to us. If you need help with anything, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/OresomeBattles-Maps for a list of team members.
+Below will be a step by step guide of how to configure it, and then even submit it to us. If you need help with anything, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/MapsPlugin for a list of team members.
 
 ## Down to business, Configuring the map
 
-Follow the step by step guide below to sucessfully configure your own OresomeBattles map!
+Follow the step by step guide below to successfully configure your own OresomeBattles map!
 
 [HERE]:https://github.com/OresomeCraft/OresomeBattles-Maps/blob/master/Template.java
 First off, copy the Template.java file, you can get that from [HERE][]
@@ -163,5 +163,5 @@ No really, that's it. The map is configured! (To a basic level anyway, usually t
 
 ### Advanced configuration
 
-[click here]:https://github.com/OresomeCraft/OresomeBattles-Maps/wiki/Advanced-Map-Options
+[click here]:https://github.com/OresomeCraft/MapsPlugin/wiki/Advanced-Map-Options
 To do more advanced configuration for your battle map, check out our 'Advanced Configuration' guide. To get there [click here][]
