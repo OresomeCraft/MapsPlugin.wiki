@@ -56,42 +56,42 @@ The grappling hook found in Casa de Perro.
 ### Gun
 The (in?)famous gun found on Wartown.
 ```java
-    @SuppressWarnings("deprecation")
     @EventHandler
-    public void gun(org.bukkit.event.player.PlayerInteractEvent event) {
-        org.bukkit.entity.Player p = event.getPlayer();
-        Location loc = p.getLocation();
-        org.bukkit.event.block.Action a = event.getAction();
-        ItemStack i = p.getItemInHand();
-        Inventory inv = p.getInventory();
+    public void gun(PlayerInteractEvent event) {
+        if (!event.getPlayer().getWorld().getName().equals(name)) return;
+        Player player = event.getPlayer();
+        Location loc = player.getLocation();
+        Action action = event.getAction();
+        ItemStack i = player.getItemInHand();
+        Inventory inv = player.getInventory();
         Material tool = i.getType();
         final World world = loc.getWorld();
-        String name = p.getName();
 
-        if (BattlePlayer.getBattlePlayer(name).isSpectator()) {
-            event.setCancelled(true);
-        } else {
-            if (loc.getWorld().getName().equals(name)) {
-                if (tool == Material.BLAZE_ROD) {
-                    if (a == org.bukkit.event.block.Action.RIGHT_CLICK_AIR
-                            || a == org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) {
+        if (tool.equals(Material.BLAZE_ROD)) {
 
-                        if (inv.contains(Material.FLINT)) {
-                            p.launchProjectile(org.bukkit.entity.Arrow.class);
-                            world.playSound(loc, org.bukkit.Sound.COW_WALK, 10, 10);
-                            ItemStack AMMO = new ItemStack(Material.FLINT, 1);
-                            org.bukkit.inventory.meta.ItemMeta ammo = AMMO.getItemMeta();
-                            ammo.setDisplayName(org.bukkit.ChatColor.BLUE + "Ammunition");
-                            AMMO.setItemMeta(ammo);
-                            inv.removeItem(AMMO);
-                            p.updateInventory();
-                        }
-                    } else {
-                        world.playSound(loc, org.bukkit.Sound.CLICK, 10, 10);
-                    }
+            if (action.equals(Action.RIGHT_CLICK_AIR) || action.equals(Action.RIGHT_CLICK_BLOCK)) {
+
+                if (inv.contains(Material.FLINT)) {
+                    player.launchProjectile(Arrow.class);
+                    world.playSound(loc, Sound.COW_WALK, 10, 10);
+                    ItemStack AMMO = new ItemStack(Material.FLINT, 1);
+                    inv.removeItem(AMMO);
+
+                    ItemMeta ammo = AMMO.getItemMeta();
+                    ammo.setDisplayName(ChatColor.BLUE + "Ammunition");
+                    AMMO.setItemMeta(ammo);
+                    inv.removeItem(AMMO);
+
+                    // Make it remove normal flints, too.
+                    player.updateInventory();
+                } else {
+                    world.playSound(loc, Sound.CLICK, 10, 10);
                 }
+
             }
+
         }
+
     }
 ```
 
