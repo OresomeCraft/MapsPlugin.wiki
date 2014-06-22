@@ -46,7 +46,21 @@ The next part defines the region of the map. This is the cuboid area that surrou
 )
 ```
 
-### Updating the class file name and constructor
+#### Map Attributes
+Attributes are predefined configuration variables that allow you to easily enable, disable or alter features of your map. The attributes annotation may look something like this:
+```java
+@Attributes(
+        allowBuild = false,
+        fireSpread = false,
+        tdmTime = 10,
+        disabledDrops = {Material.BOW, Material.IRON_SWORD}
+)
+```
+Attributes are comma separated, and by convention put on a new line. If you're only adding one attribute, no commas are needed. You will notice in the example that the first 3 attributes have a comma at the end, but the 4th does not, the last defined attribute is not meant to have a comma.
+
+For a full list of attributes and definitions of what they are and how to use them, (https://github.com/OresomeCraft/MapsPlugin/wiki/Attributes)[click here!]
+
+#### Updating the class file name and constructor
 The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. Arctic.java. 
 ```java
 public class Arctic extends BattleMap {
