@@ -43,9 +43,31 @@ public class Arctic extends BattleMap {
     public Arctic() {
         super.initiate(this);
     }
-```
-So you're probably looking at that and having no idea what any of that means, so we'll go through it piece by piece.
 
+    public void readyTDMSpawns() {
+        redSpawns.add(new Location(w, 825, 135, -98, -43, 0));
+        blueSpawns.add(new Location(w, 784, 136, -56, -150, 0));
+    }
+
+    public void readyFFASpawns() {
+        FFASpawns.add(new Location(w, 795, 155, -28, -172, 0));
+    }
+
+    public void applyInventory(final BattlePlayer p) {
+        Inventory i = p.getInventory();
+
+        ItemStack IRON_SWORD = new ItemStack(Material.IRON_SWORD, 1);
+        ItemStack IRON_BOOTS = new ItemStack(Material.IRON_BOOTS, 1);
+
+        p.getInventory().setBoots(IRON_BOOTS);
+
+        i.setItem(0, IRON_SWORD);
+    }
+}
+```
+So you're quite possibly looking at that and having no idea what any of that means, so we'll go through it piece by piece.
+
+### Setting the map's details
 
 ```java
 @MapConfig(
@@ -58,6 +80,7 @@ So you're probably looking at that and having no idea what any of that means, so
 As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF, Gamemode.KOTH, Gamemode.LMS, Gamemode.LTS, Gamemode.TIOT
 *****
 
+### Defining the map's region
 The next part defines the region of the map. This is the cuboid area that surrounds the playable map. Simply get the two blocks at both ends of a rectangular selection, for consistency's sake, x,y,z1 should be the highest block and x,y,x2 the lower block. The easiest way to get this information is to make a WorldEdit selection around the map, this will give you the coordinates of each block.
 ```java
 @Region(
@@ -70,6 +93,7 @@ The next part defines the region of the map. This is the cuboid area that surrou
 )
 ```
 
+### Updating the class file name and constructor
 The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. Arctic.java. 
 ```java
 public class Arctic extends BattleMap {
