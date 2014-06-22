@@ -2,53 +2,8 @@ There are many more things you can do with these map configurations, this is one
 
 **Wait what? Why don't you guys import the classes in these examples??** To make it more copy/paste friendly. Many people were submitting maps containing this code, without importing the required classes. Remember, at the top of the page of your configuration file, you need to ```import (required class);```
 
-If you need any help with this, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/OresomeBattles-Maps for a list of team members.
+If you need any help with this, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/MapsPlugin for a list of team members.
 
-## Attributes
-You're able to define map configuration attributes in your map file's constructor.
-
-Your constructor looks something like this:
-
-```java
-    public SomeMap() {
-        super.initiate(this, name, fullName, creators, modes);
-        setAllowBuild(false); // <-- Disables block breaking and placing!
-    }
-```
-
-### Disable block breaking and placing
-To disable block breaking/placing, add the following code to the constructor:
-```java
-    setAllowBuild(false);
-```
-
-### Set TDM play time
-To set play time, add the following code to the constructor:
-```java
-    setTDMTime(10); // Sets play time to 10 minutes
-```
-
-### Disable certain item drops
-To disable certain drops, add the following code to the constructor:
-```java
-    disableDrops(new Material[]{Material.STONE_SWORD, Material.STONE_AXE});
-```
-STONE_SWORD and STONE_AXE can obviously be replaced with the materials you want and you can add as many more as you like, separated by comma's. Materials can be found here: http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html 
-
-### Lock the map to a specific time
-To lock the map to a specific time, add the following code to the constructor:
-```java
-    lockTime("night");
-```
-The accepted times are "day", "night" and "dawn".
-
-### Disable ender pearl damage
-To disable enderpearl damage, add the following code to the constructor:
-```java
-    disablePearlDamage(true);
-```
-
-*****
 ## Inventory Utilities
 
 ### Colour leather armour according to team
