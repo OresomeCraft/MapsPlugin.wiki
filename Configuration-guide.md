@@ -14,31 +14,70 @@ Below will be a step by step guide of how to configure it, and then even submit 
 
 Follow the step by step guide below to successfully configure your own OresomeBattles map!
 
-[HERE]:https://github.com/OresomeCraft/OresomeBattles-Maps/blob/master/Template.java
+[HERE]:https://github.com/OresomeCraft/MapsPlugin/blob/master/templates/BattleTemplate.java
 First off, copy the Template.java file, you can get that from [HERE][]
 *****
 ### Basic map details
 
-The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. OresomeMap.java.
+The start of a map config will look something like this:
 ```java
-public class Arctic extends BattleMap implements, IBattleMap Listener {
+@MapConfig(
+        name = "arctic",
+        fullName = "Arctic", 
+        creators = {"zachoz", "ScruffyRules"},
+        gamemodes = {Gamemode.TDM, Gamemode.FFA} 
+)
+@Region(
+        x1 = 0,
+        y1 = 0,
+        z1 = 0,
+        x2 = 0,
+        y2 = 0,
+        z2 = 0
+)
+@Attributes(
+        disabledDrops = {Material.BOW, Material.IRON_SWORD}
+)
+public class Arctic extends BattleMap {
 
     public Arctic() {
-        super.initiate(this, name, fullName, creators, modes);
+        super.initiate(this);
     }
 ```
-Below defines the basic details of this map
+So you're probably looking at that and having no idea what any of that means, so we'll go through it piece by piece.
+
 
 ```java
-    String name = "arctic";  // Shorten & lowercase name of the map.
-    String fullName = "Arctic"; // Full captilised map name.
-    String creators = "Dant35tra5t, Derpherp"; // Map creators.
-    Gamemode[] modes = {Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF, Gamemode.KOTH};
-    // Map download link: http://some-link-here.com/map.zip  // Download link to map.
+@MapConfig(
+        name = "arctic", // Shorten & lowercase name of the map, this should be the name of the world
+        fullName = "Arctic", // Full captilised map name.
+        creators = {"zachoz", "ScruffyRules"}, // Map creators.
+        gamemodes = {Gamemode.TDM, Gamemode.FFA} // Game modes
+)
+```
+As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF, Gamemode.KOTH, Gamemode.LMS, Gamemode.LTS, Gamemode.TIOT
+*****
+
+The next part defines the region of the map. This is the cuboid area that surrounds the playable map. Simply get the two blocks at both ends of a rectangular selection, for consistency's sake, x,y,z1 should be the highest block and x,y,x2 the lower block. The easiest way to get this information is to make a WorldEdit selection around the map, this will give you the coordinates of each block.
+```java
+@Region(
+        x1 = 0,
+        y1 = 0,
+        z1 = 0,
+        x2 = 0,
+        y2 = 0,
+        z2 = 0
+)
 ```
 
-As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF and Gamemode.KOTH
-*****
+The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. Arctic.java. 
+```java
+public class Arctic extends BattleMap {
+
+    public Arctic() {
+        super.initiate(this);
+    }
+```
 ### Setting spawn points
 Each team has their own defined spawn points. If more than one spawn point is defined, the plugin will automatically spawn players at each spawnpoint. 
 
