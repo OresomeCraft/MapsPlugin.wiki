@@ -54,14 +54,14 @@ To disable enderpearl damage, add the following code to the constructor:
 ### Colour leather armour according to team
 Armour can be coloured according to a player's team by adding the following code before their armour is set:
 ```java
-InvUtils.colourArmourAccordingToTeam(p, new ItemStack[]{LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_PANTS, LEATHER_BOOTS});
+ArmourUtils.colourArmourAccordingToTeam(p, new ItemStack[]{LEATHER_HELMET, LEATHER_CHESTPLATE, LEATHER_PANTS, LEATHER_BOOTS});
 ```
 LEATHER_HELMET, etc being the armour variables you defined. Make sure this is run before ```p.setBoots()```, etc is called!
 
 ### Naming an item
 An item can easily be named by running the following code before adding the item to their inventory (This code needs to be added before ```i.setItem()``` etc):
 ```java
-InvUtils.nameItem(IRON_SWORD, ChatColor.RED + "Blade of death!");
+ItemUtils.nameItem(IRON_SWORD, ChatColor.RED + "Blade of death!");
 ```
 IRON_SWORD being the declared variable for an iron sword.
 
