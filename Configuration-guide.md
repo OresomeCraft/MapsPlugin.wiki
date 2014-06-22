@@ -14,61 +14,14 @@ Below will be a step by step guide of how to configure it, and then even submit 
 
 Follow the step by step guide below to successfully configure your own OresomeBattles map!
 
-[HERE]:https://github.com/OresomeCraft/MapsPlugin/blob/master/templates/BattleTemplate.java
-First off, copy the Template.java file, you can get that from [HERE][]
+[here]:https://github.com/OresomeCraft/MapsPlugin/blob/master/templates/BattleTemplate.java
+First off, copy the Template.java file, you can get that from [here][]
 *****
-### Basic map details
+### Map details
 
-The start of a map config will look something like this:
-```java
-@MapConfig(
-        name = "arctic",
-        fullName = "Arctic", 
-        creators = {"zachoz", "ScruffyRules"},
-        gamemodes = {Gamemode.TDM, Gamemode.FFA} 
-)
-@Region(
-        x1 = 0,
-        y1 = 0,
-        z1 = 0,
-        x2 = 0,
-        y2 = 0,
-        z2 = 0
-)
-@Attributes(
-        disabledDrops = {Material.BOW, Material.IRON_SWORD}
-)
-public class Arctic extends BattleMap {
+Before looking through the following I would looking at the Map config template [here][]. This will make the below make a bit more sense.
 
-    public Arctic() {
-        super.initiate(this);
-    }
-
-    public void readyTDMSpawns() {
-        redSpawns.add(new Location(w, 825, 135, -98, -43, 0));
-        blueSpawns.add(new Location(w, 784, 136, -56, -150, 0));
-    }
-
-    public void readyFFASpawns() {
-        FFASpawns.add(new Location(w, 795, 155, -28, -172, 0));
-    }
-
-    public void applyInventory(final BattlePlayer p) {
-        Inventory i = p.getInventory();
-
-        ItemStack IRON_SWORD = new ItemStack(Material.IRON_SWORD, 1);
-        ItemStack IRON_BOOTS = new ItemStack(Material.IRON_BOOTS, 1);
-
-        p.getInventory().setBoots(IRON_BOOTS);
-
-        i.setItem(0, IRON_SWORD);
-    }
-}
-```
-So you're quite possibly looking at that and having no idea what any of that means, so we'll go through it piece by piece.
-
-### Setting the map's details
-
+#### Setting the map's basic details
 ```java
 @MapConfig(
         name = "arctic", // Shorten & lowercase name of the map, this should be the name of the world
@@ -80,7 +33,7 @@ So you're quite possibly looking at that and having no idea what any of that mea
 As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF, Gamemode.KOTH, Gamemode.LMS, Gamemode.LTS, Gamemode.TIOT
 *****
 
-### Defining the map's region
+#### Defining the map's region
 The next part defines the region of the map. This is the cuboid area that surrounds the playable map. Simply get the two blocks at both ends of a rectangular selection, for consistency's sake, x,y,z1 should be the highest block and x,y,x2 the lower block. The easiest way to get this information is to make a WorldEdit selection around the map, this will give you the coordinates of each block.
 ```java
 @Region(
