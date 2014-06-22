@@ -12,6 +12,12 @@ Attributes are predefined configuration variables that allow you to easily enabl
 | spawnProtectionDuration | 0      |    Integer | Sets amount of time to give invincibility potion for. autoSpawnProtection must be set to true for this to be valid. | 
 | blockBuildLimit | 256      |    Integer | Set max build height | 
 | requiredFFAScore | 20      |    Integer | Set the required FFA score to win | 
-| requiredFFAScore | 20      |    Integer | Set the required FFA score to win | 
-| requiredFFAScore | 20      |    Integer | Set the required FFA score to win | 
-| requiredFFAScore | 20      |    Integer | Set the required FFA score to win | 
+| fireSpread | true      |    boolean | Toggle fire spread | 
+| mergeTools | false      |    boolean | Automatically merge tools upon pickup | 
+| tdmTime | 15      |    Integer | Sets the time for a TDM game |  
+| removeArrowsOnCollision | false      |    boolean | Toggle auto removal of arrows on impact. (Does not affect player damage) |  
+| allowPhysicalPlayerDamage     | true | boolean | Toggle players being able to damage one another |
+| allowPhysicalDamage     | true | boolean | Toggle any physical player damage |
+| allowTerrainExplosion     | true | boolean | Toggle terrain explosion damage |
+| autoIgniteTNT     | false | boolean | Toggle automatic TNT ignition |
+| lives | 1      |    Integer | Sets the max amount of lives for LMS or LTS games |  
