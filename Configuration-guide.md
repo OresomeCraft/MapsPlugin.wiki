@@ -56,9 +56,9 @@ Attributes are predefined configuration variables that allow you to easily enabl
         disabledDrops = {Material.BOW, Material.IRON_SWORD}
 )
 ```
-Attributes are comma separated, and by convention put on a new line. If you're only adding one attribute, no commas are needed. You will notice in the example that the first 3 attributes have a comma at the end, but the 4th does not, the last defined attribute is not meant to have a comma.
+Attributes are comma separated, and by convention put on a new line. If you're only adding one attribute, no commas are needed. You will notice in the example that the first 3 attributes have a comma at the end, but the 4th does not, the last defined attribute is not meant to have a comma. Attributes by default have default values, so unless you want to change them you won't need to worry about defining them.
 
-For a full list of attributes and definitions of what they are and how to use them, (https://github.com/OresomeCraft/MapsPlugin/wiki/Attributes)[click here!]
+For a full list of attributes and definitions of what they are and how to use them, [click here!](https://github.com/OresomeCraft/MapsPlugin/wiki/Attributes)
 
 #### Updating the class file name and constructor
 The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. Arctic.java. 
