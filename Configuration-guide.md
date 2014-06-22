@@ -10,13 +10,14 @@ All OresomeBattles map configurations are done in Java. This allows much more fl
 Most people will see the word "Java" and think "OMG! CODE! COODE!", but trust me, it's really simple.
 Below will be a step by step guide of how to configure it, and then even submit it to us. If you need help with anything, feel free to ask for help from one of our map configuration team members. See https://github.com/OresomeCraft/MapsPlugin for a list of team members.
 
-## Down to business, Configuring the map
+## Down to business, configuring the map
 
 Follow the step by step guide below to successfully configure your own OresomeBattles map!
 
 [here]:https://github.com/OresomeCraft/MapsPlugin/blob/master/templates/BattleTemplate.java
 First off, copy the Template.java file, you can get that from [here][]
 *****
+
 ### Map details
 
 Before looking through the following I would looking at the Map config template [here][]. This will make the below make a bit more sense.
@@ -31,7 +32,6 @@ Before looking through the following I would looking at the Map config template 
 )
 ```
 As you can see you're able to set which game modes the map can play. Current available options are: Gamemode.TDM, Gamemode.FFA, Gamemode.INFECTION, Gamemode.CTF, Gamemode.KOTH, Gamemode.LMS, Gamemode.LTS, Gamemode.TIOT
-*****
 
 #### Defining the map's region
 The next part defines the region of the map. This is the cuboid area that surrounds the playable map. Simply get the two blocks at both ends of a rectangular selection, for consistency's sake, x,y,z1 should be the highest block and x,y,x2 the lower block. The easiest way to get this information is to make a WorldEdit selection around the map, this will give you the coordinates of each block.
@@ -55,6 +55,9 @@ public class Arctic extends BattleMap {
         super.initiate(this);
     }
 ```
+
+*****
+
 ### Setting spawn points
 Each team has their own defined spawn points. If more than one spawn point is defined, the plugin will automatically spawn players at each spawnpoint. 
 
@@ -107,10 +110,10 @@ The same goes for adding FFA spawns, however these spawns are used for all playe
 
 FFASpawns is also where the Infection spawns are defined. FFA and Infection share the same spawn points.
 
-**Note:** ALL maps must have the FFA method with at least one spawn defined. This is what OresomeBattles uses to teleport spectators!
+**Note:** ALL maps must have the FFA method with at least one spawn defined. This is what OresomeBattles uses for spectator spawns!
 
 *****
-###Inventories
+### Inventories
 Out of all things here inventories are probably the most complex, but they're actually super simple!
 
 ```java
@@ -159,21 +162,7 @@ Material.IRON_SWORD: Getting the actual item.
 
 For a full list of materials, see http://jd.bukkit.org/dev/apidocs/org/bukkit/Material.html
 *****
-### Defining the region
-```java
-    // Region. (Top corner block and bottom corner block.
-    // Top left corner.
-    public int x1 = -207; // X location
-    public int y1 = 52; // Y location
-    public int z1 = -1220; // Z location
-    
-    //Bottom right corner.
-    public int x2 = -38;  // X location
-    public int y2 = 112; // Y location
-    public int z2 = -1125; // Z location
-```
-This is very important, it allows for the plugin to make specific checks and make sure things are only happening inside this specific map. Simple get the block locations from the top left and the bottom right corner.
-*****
+
 ### End of basic map configuration.
 No really, that's it. The map is configured! (To a basic level anyway, usually this is sufficient, though.)
 
