@@ -3,6 +3,8 @@
 
 [Configuration Guide]:https://github.com/OresomeCraft/MapsPlugin/wiki/Configuration-guide
 #### • [Configuration Guide] - Guide to configure an OresomeBattles map.
+[Attributes]:https://github.com/OresomeCraft/MapsPlugin/wiki/Attributes
+#### • [Attributes] - Table of all map attributes.
 [Advanced Map Options]:https://github.com/OresomeCraft/MapsPlugin/wiki/Advanced-Map-Options
 #### • [Advanced Map Options] - Advanced configuration. Add more flare to your maps!
 [Submission Guide]:https://github.com/OresomeCraft/MapsPlugin/wiki/Map-Submission-Guide
