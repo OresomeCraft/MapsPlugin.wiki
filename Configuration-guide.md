@@ -60,6 +60,17 @@ Attributes are comma separated, and by convention put on a new line. If you're o
 
 For a full list of attributes and definitions of what they are and how to use them, [click here!](https://github.com/OresomeCraft/MapsPlugin/wiki/Attributes)
 
+#### Team meta data
+If your map allows a team based game mode, such as TDM, DTM, CTF, etc; you can change team attributes such as the name and colour of the team. Please note, that in the code these teams are still referred to with variables similar to "redTeam" and "blueTeam", however in game it will all appear as the team names and colours you have defined. Your annotation might look something like this:
+```java
+@TeamMeta(
+        redTeamName = "Orange Team",
+        redTeamColour = ChatColor.GOLD,
+        blueTeamName = "Warriors",
+        blueTeamColour = ChatColor.DARK_PURPLE
+)
+```
+
 #### Updating the class file name and constructor
 The code below only needs to be slightly changed. Simply change where it says "Arctic" to the name of your map. If you don't change 'Arctic' to the name of your own map, the code won't work. Also remember to rename the actual file (Template.java) to the name of your own map, eg. Arctic.java. 
 ```java
